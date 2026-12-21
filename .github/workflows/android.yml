@@ -48,13 +48,12 @@ jobs:
       - name: Verify Release Keystore
         env:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          keytool -list \
-            -keystore android/app/nexusward-release.p12 \
-            -storetype PKCS12 \
-            -storepass "$KEYSTORE_PASSWORD" \
-            -alias "$KEY_ALIAS"
+          openssl pkcs12 \
+            -in android/app/nexusward-release.p12 \
+            -info \
+            -noout \
+            -passin env:KEYSTORE_PASSWORD
 
       - name: Configure Gradle Signing
         env:
