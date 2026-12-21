@@ -46,6 +46,8 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 --decode > android/app/nexusward-release.p12
 
+          test -s android/app/nexusward-release.p12
+
           cat >> android/app/build.gradle <<'EOF'
 
           android {
@@ -67,6 +69,9 @@ jobs:
           EOF
 
       - name: Build Signed APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           cd android
           chmod +x gradlew
@@ -75,11 +80,10 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: NexusWard-v2.0
+          name: NexusWard-v2.0-Release
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Remove Keystore
         if: always()
         run: rm -f android/app/nexusward-release.p12
- 
