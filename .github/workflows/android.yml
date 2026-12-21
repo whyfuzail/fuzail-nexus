@@ -1,10 +1,13 @@
 name: NexusWard Android Release Build
 
 on:
-  ubuntu-latestbranches:
-      - on:s:
-  build:
-    runs-on: ubuntu-latest
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  bbuild:    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Project
