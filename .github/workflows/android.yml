@@ -1,4 +1,5 @@
-name: FUZAIL NEXUS Android Build
+
+name: NexusWard Android Release Build
 
 on:
   workflow_dispatch:
@@ -34,4 +35,51 @@ jobs:
       - name: Generate Android App Icons
         run: npx capacitor-assets generate --android
 
-      - name: Sync
+      - name: Sync Android Project
+        run: npx cap sync android
+
+      - name: Configure Signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/nexusward-release.p12
+
+          cat >> android/app/build.gradle <<'EOF'
+
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file("nexusward-release.p12")
+                      storePassword System.getenv("KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("KEY_ALIAS")
+                      keyPassword System.getenv("KEYSTORE_PASSWORD")
+                      storeType "pkcs12"
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          EOF
+
+      - name: Build Signed APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NexusWard-v2.0
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - name: Remove Keystore
+        if: always()
+        run: rm -f android/app/nexusward-release.p12
+ 
