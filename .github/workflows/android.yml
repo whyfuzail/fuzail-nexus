@@ -73,7 +73,7 @@ jobs:
                   release {
                       storeFile file("nexusward-release.p12")
                       storeType "PKCS12"
-                      storePassword System.getenv("KEYSTORE_PASSWORD")
+                name: storePassword System.getenv("KEYSTORE_PASSWORD")
                       keyAlias System.getenv("KEY_ALIAS")
                       keyPassword System.getenv("KEY_PASSWORD")
                   }
