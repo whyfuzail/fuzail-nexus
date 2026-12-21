@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d12">
+<title>NexusWard</title>
+<style>
+:root{color-scheme:dark;--bg:#080d12;--panel:#111a22;--panel2:#17232d;--ink:#eef7f4;--muted:#91a49f;--line:rgba(220,255,244,.12);--accent:#7df5bd;--accent2:#4ec9a0;--danger:#ff7777;--shadow:0 18px 55px rgba(0,0,0,.35)}
+:root.light{color-scheme:light;--bg:#edf4f1;--panel:#fff;--panel2:#e5efeb;--ink:#14211d;--muted:#63766f;--line:rgba(20,50,40,.13);--accent:#087f5b;--accent2:#0b9b70;--danger:#c43e48;--shadow:0 18px 55px rgba(30,70,55,.12)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body{min-height:100dvh;background:radial-gradient(ellipse at 80% -10%,rgba(67,210,158,.13),transparent 42%),var(--bg)}button,input{font:inherit}button{color:inherit;border:0;cursor:pointer}#app{max-width:760px;margin:auto;min-height:100dvh;padding:env(safe-area-inset-top) 16px calc(105px + env(safe-area-inset-bottom));}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#b3ffe0,#39b98b 55%,#126a50);display:grid;place-items:center;color:#062219;font-weight:950;font-size:21px;box-shadow:0 7px 25px #38d59a33}.brand strong{font-size:18px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.iconbtn{width:40px;height:40px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:18px}
+.page{display:none;animation:appear .24s ease}.page.active{display:block}@keyframes appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.heading{font-size:28px;line-height:1.12;margin:7px 0 8px;letter-spacing:-.8px}.sub{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 19px}
+.hero{padding:21px;border:1px solid rgba(125,245,189,.2);border-radius:25px;background:linear-gradient(135deg,rgba(37,120,91,.32),rgba(18,29,37,.92) 70%);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-80px;top:-85px;border:1px solid #8effcb22;box-shadow:0 0 0 22px #8effcb09,0 0 0 45px #8effcb06}.hero .status{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#a8f6d2;background:#70eeb51a;border:1px solid #70eeb52b;padding:6px 10px;border-radius:99px}.dot{width:7px;height:7px;border-radius:50%;background:#69e8a9;box-shadow:0 0 10px #69e8a9}.hero h2{font-size:25px;margin:15px 0 5px;letter-spacing:-.6px}.hero p{font-size:12px;color:#b0c9bf;margin:0;max-width:260px;line-height:1.5}.hero-actions{display:flex;gap:9px;margin-top:17px;position:relative;z-index:1}.btn{padding:11px 15px;border-radius:13px;background:var(--accent);color:#06251a;font-weight:800;font-size:12px}.btn.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}.sectionhead strong{font-size:14px}.sectionhead span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.stat,.tile,.setting,.activityitem{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:15px;min-width:0}.stat .ico,.tile .ico{width:34px;height:34px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-size:17px;margin-bottom:12px}.stat strong{display:block;font-size:20px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.tile{min-height:116px;text-align:left;transition:transform .15s,border-color .15s}.tile:active,.btn:active{transform:scale(.98)}.tile strong{display:block;font-size:13px;margin-bottom:4px}.tile small{color:var(--muted);font-size:11px;line-height:1.4;display:block}.tile .ico{margin-bottom:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}.panel h3{font-size:14px;margin:0 0 12px}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.muted{color:var(--muted)}.tiny{font-size:11px}.value{font-size:13px;font-weight:750}.progress{height:7px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),#b4f9d8);border-radius:99px;transition:width .4s}.toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.wide{grid-column:1/-1}.actionline{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result{white-space:pre-wrap;color:var(--muted);font-size:12px;line-height:1.6;margin-top:10px;overflow-wrap:anywhere}.fileinput{display:none}.setting{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:9px 0}.setting strong{font-size:13px;display:block}.setting small{color:var(--muted);font-size:11px}.switch{width:46px;height:27px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);position:relative;flex:none}.switch:after{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;border-radius:50%;background:var(--muted);transition:.2s}.switch.on{background:color-mix(in srgb,var(--accent) 35%,var(--panel2))}.switch.on:after{left:22px;background:var(--accent)}.activityitem{display:flex;gap:11px;align-items:flex-start;margin:9px 0}.activityitem .ico{width:34px;height:34px;display:grid;place-items:center;background:var(--panel2);border-radius:11px;flex:none}.activityitem strong{font-size:12px;display:block}.activityitem small{font-size:10px;color:var(--muted)}.empty{padding:28px 15px;text-align:center;color:var(--muted);font-size:12px;background:var(--panel);border:1px dashed var(--line);border-radius:18px}
+nav{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:720px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:25px;background:color-mix(in srgb,var(--panel) 76%,transparent);border:1px solid var(--line);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:0 12px 40px #0005;isolation:isolate;overflow:hidden}
+.nav-glass{position:absolute;z-index:0;left:0;top:5px;height:calc(100% - 10px);width:25%;border-radius:19px;background:linear-gradient(145deg,#ffffff25,#a1ffd31c 55%,#ffffff0b);border:1px solid #b9ffdf38;box-shadow:inset 0 1px 0 #ffffff30,0 4px 18px #0002;backdrop-filter:blur(15px) saturate(180%);-webkit-backdrop-filter:blur(15px) saturate(180%);transform:translate3d(0,0,0);transition:transform .42s cubic-bezier(.2,.85,.2,1),width .3s ease;pointer-events:none}
+.nav-glass:after{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(135deg,#fff2,transparent 55%);pointer-events:none}
+nav button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:7px 2px;background:transparent;color:var(--muted);font-size:10px;font-weight:650;transition:color .2s}
+nav button .navico{font-size:18px;line-height:1}nav button.active{color:var(--ink)}nav button.active .navico{filter:drop-shadow(0 0 7px #7df5bd66)}
+.toast{position:fixed;z-index:50;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:10px 15px;border-radius:99px;font-size:12px;font-weight:700;transition:.25s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:24px 0 5px}
+@media(min-width:600px){#app{padding-left:24px;padding-right:24px}.grid{grid-template-columns:repeat(4,1fr)}.toolgrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="brand"><div class="logo">N</div><div><strong>NexusWard</strong><small>Device companion</small></div></div><button class="iconbtn" id="quickRefresh" aria-label="Refresh">↻</button></header>
+
+<main>
+<section class="page active" id="page-home">
+<div class="eyebrow">Your device, at a glance</div><h1 class="heading">Welcome back.</h1><p class="sub">A clean overview of your device and useful tools in one place.</p>
+<div class="hero"><span class="status"><i class="dot"></i> NEXUSWARD ACTIVE</span><h2>Stay in control.</h2><p>Check device information, review storage estimates and run lightweight diagnostics.</p><div class="hero-actions"><button class="btn" data-go="tools">Explore tools ↗</button><button class="btn secondary" id="refreshHero">Refresh</button></div></div>
+<div class="sectionhead"><strong>Device overview</strong><span id="updatedAt">Just opened</span></div>
+<div class="grid">
+<div class="stat"><div class="ico">🔋</div><strong id="homeBattery">—</strong><small>Battery level</small></div>
+<div class="stat"><div class="ico">💾</div><strong id="homeStorage">—</strong><small>Storage estimate</small></div>
+<div class="stat"><div class="ico">📶</div><strong id="homeNetwork">—</strong><small>Connection</small></div>
+<div class="stat"><div class="ico">⚙️</div><strong id="homePlatform">Android</strong><small>Platform</small></div>
+</div>
+<div class="sectionhead"><strong>Quick access</strong><span>Tap to open</span></div>
+<div class="grid">
+<button class="tile" data-tool="battery"><div class="ico">🔋</div><strong>Battery check</strong><small>Read battery status when supported</small></button>
+<button class="tile" data-tool="storage"><div class="ico">🗂️</div><strong>Storage check</strong><small>Browser storage estimate</small></button>
+<button class="tile" data-tool="performance"><div class="ico">⚡</div><strong>Performance test</strong><small>Run a lightweight CPU test</small></button>
+<button class="tile" data-tool="files"><div class="ico">📁</div><strong>File analyzer</strong><small>Inspect files you choose</small></button>
+</div><footer>NexusWard • Local device companion</footer>
+</section>
+
+<section class="page" id="page-tools">
+<div class="eyebrow">Utilities</div><h1 class="heading">Tools</h1><p class="sub">Small diagnostics that work within Android WebView and browser permissions.</p>
+<div class="toolgrid">
+<div class="panel"><div class="ico">🔋</div><h3>Battery status</h3><div class="row"><span class="muted tiny">Charge level</span><b class="value" id="batteryLevel">Unavailable</b></div><div class="progress"><i id="batteryBar"></i></div><div class="result" id="batteryDetails">Checking support…</div><div class="actionline"><button class="btn secondary" id="batteryRun">Check battery</button></div></div>
+<div class="panel"><div class="ico">💾</div><h3>Storage estimate</h3><div class="row"><span class="muted tiny">Used / available estimate</span><b class="value" id="storageValue">—</b></div><div class="progress"><i id="storageBar"></i></div><div class="result" id="storageDetails">Browser storage quota is not the same as total phone storage.</div><div class="actionline"><button class="btn secondary" id="storageRun">Check storage</button></div></div>
+<div class="panel"><div class="ico">⚡</div><h3>Performance test</h3><div class="row"><span class="muted tiny">Loop test</span><b class="value" id="perfValue">Not run</b></div><div class="result" id="perfDetails">A short JavaScript workload. This is not a full hardware benchmark.</div><div class="actionline"><button class="btn secondary" id="perfRun">Run test</button></div></div>
+<div class="panel"><div class="ico">📡</div><h3>Network status</h3><div class="row"><span class="muted tiny">Connectivity</span><b class="value" id="networkValue">—</b></div><div class="result" id="networkDetails">Connection type may be hidden by Android.</div><div class="actionline"><button class="btn secondary" id="networkRun">Check network</button></div></div>
+<div class="panel wide"><div class="ico">📁</div><h3>File analyzer</h3><p class="muted tiny">Choose files to see their names, sizes and types. Files are analyzed locally and are not uploaded. This tool does not delete files.</p><input class="fileinput" type="file" id="filePicker" multiple><div class="actionline"><button class="btn" id="chooseFiles">Choose files</button><button class="btn secondary" id="clearFiles">Clear result</button></div><div class="result" id="fileResult">No files selected.</div></div>
+<div class="panel wide"><div class="ico">ℹ️</div><h3>Device information</h3><div class="result" id="deviceDetails">Loading device information…</div><div class="actionline"><button class="btn secondary" id="deviceRun">Refresh info</button></div></div>
+</div><footer>Tools only report information exposed by the operating system and WebView.</footer>
+</section>
+
+<section class="page" id="page-activity">
+<div class="eyebrow">Your recent checks</div><h1 class="heading">Activity</h1><p class="sub">A local history of actions performed in this app on this device.</p>
+<div class="row" style="margin-bottom:12px"><span class="muted tiny" id="activityCount">0 activities</span><button class="btn secondary" id="clearActivity">Clear history</button></div>
+<div id="activityList"></div><footer>Activity history stays on this device.</footer>
+</section>
+
+<section class="page" id="page-settings">
+<div class="eyebrow">Personalize</div><h1 class="heading">Settings</h1><p class="sub">Choose how NexusWard looks and behaves.</p>
+<div class="setting"><div><strong>Appearance</strong><small>Switch between dark and light theme</small></div><button class="btn secondary" id="themeToggle">Dark mode</button></div>
+<div class="setting"><div><strong>Haptic feedback</strong><small>Use a short vibration after actions, if supported</small></div><button class="switch on" id="hapticToggle" role="switch" aria-checked="true" aria-label="Haptic feedback"></button></div>
+<div class="setting"><div><strong>Reduce motion</strong><small>Use simpler interface transitions</small></div><button class="switch" id="motionToggle" role="switch" aria-checked="false" aria-label="Reduce motion"></button></div>
+<div class="panel"><h3>About NexusWard</h3><div class="result">Version 3.0.0<br>Built as a Capacitor-compatible web app.<br><br>Some Android hardware features are not exposed to WebView. Battery status may be unavailable, and browser storage estimates do not represent all device storage. File analysis never removes files or accesses other apps' private data.</div></div>
+<div class="panel"><h3>Local data</h3><p class="muted tiny">Activity history and preferences are stored in this app's local browser storage.</p><button class="btn secondary" id="resetSettings">Reset preferences</button></div>
+<footer>NexusWard • Built for clarity, not fake system access.</footer>
+</section>
+</main>
+</div>
+
+<nav id="bottomNav" aria-label="Main navigation">
+<div class="nav-glass" id="navGlass"></div>
+<button class="active" data-page="home"><span class="navico">⌂</span><span>Home</span></button>
+<button data-page="tools"><span class="navico">✣</span><span>Tools</span></button>
+<button data-page="activity"><span class="navico">◷</span><span>Activity</span></button>
+<button data-page="settings"><span class="navico">⚙</span><span>Settings</span></button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,f){try{const v=localStorage.getItem('nw_'+k);return v===null?f:JSON.parse(v)}catch{return f}},set(k,v){try{localStorage.setItem('nw_'+k,JSON.stringify(v))}catch{}}},
+state={page:'home',battery:null,haptic:store.get('haptic',true),reduceMotion:store.get('reduceMotion',false),theme:store.get('theme','dark'),activities:store.get('activities',[])};
+let toastTimer;
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100);if(state.haptic&&navigator.vibrate)navigator.vibrate(12)}
+function log(title,detail,icon='✓'){const item={title,detail,time:new Date().toLocaleString()};state.activities.unshift(item);state.activities=state.activities.slice(0,60);store.set('activities',state.activities);renderActivity()}
+function formatBytes(n){if(!Number.isFinite(n))return '—';const units=['B','KB','MB','GB','TB'];let i=0;while(n>=1024&&i<units.length-1){n/=1024;i++}return `${n.toFixed(i?1:0)} ${units[i]}`}
+function setTheme(theme){state.theme=theme;document.documentElement.classList.toggle('light',theme==='light');store.set('theme',theme);$('#themeToggle').textContent=theme==='light'?'Light mode':'Dark mode';}
+function moveGlass(){const nav=$('#bottomNav'),active=nav.querySelector('button.active'),glass=$('#navGlass');if(!active)return;const a=active.getBoundingClientRect(),n=nav.getBoundingClientRect();glass.style.width=a.width+'px';glass.style.transform=`translate3d(${a.left-n.left}px,0,0)`}
+function go(page){if(!$('#page-'+page))return;state.page=page;$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('#bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));requestAnimationFrame(moveGlass);if(page==='activity')renderActivity();if(page==='tools')refreshAll();window.scrollTo({top:0,behavior:state.reduceMotion?'auto':'smooth'})}
+function renderActivity(){const list=$('#activityList');$('#activityCount').textContent=`${state.activities.length} activit${state.activities.length===1?'y':'ies'}`;if(!state.activities.length){list.innerHTML='<div class="empty">No activity yet.<br>Run a tool and its result will appear here.</div>';return}list.innerHTML=state.activities.map(x=>`<div class="activityitem"><div class="ico">✦</div><div><strong>${escapeHTML(x.title)}</strong><small>${escapeHTML(x.detail)}<br>${escapeHTML(x.time)}</small></div></div>`).join('')}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function checkBattery(){const level=$('#batteryLevel'),details=$('#batteryDetails'),bar=$('#batteryBar');try{if(!navigator.getBattery)throw new Error('Battery Status API is not available in this Android WebView.');const b=await navigator.getBattery();state.battery=b;const update=()=>{const pct=Math.round(b.level*100);level.textContent=pct+'%';bar.style.width=pct+'%';details.textContent=`Charging: ${b.charging?'Yes':'No'}${b.chargingTime!==Infinity?'\nTime to full: '+Math.round(b.chargingTime/60)+' min':''}${b.dischargingTime!==Infinity?'\nEstimated time remaining: '+Math.round(b.dischargingTime/60)+' min':''}`;$('#homeBattery').textContent=pct+'%'};update();b.addEventListener('levelchange',update);b.addEventListener('chargingchange',update);log('Battery check',`${Math.round(b.level*100)}% • ${b.charging?'Charging':'Not charging'}`,'🔋');toast('Battery status updated')}catch(e){level.textContent='Unavailable';bar.style.width='0';details.textContent=e.message;$('#homeBattery').textContent='N/A';toast('Battery API unavailable')}}
+async function checkStorage(){const val=$('#storageValue'),bar=$('#storageBar'),details=$('#storageDetails');try{if(!navigator.storage||!navigator.storage.estimate)throw new Error('Storage estimate API is not supported.');const e=await navigator.storage.estimate(),usage=e.usage||0,quota=e.quota||0,pct=quota?Math.min(100,usage/quota*100):0;val.textContent=quota?`${formatBytes(usage)} / ${formatBytes(quota)}`:formatBytes(usage);bar.style.width=pct+'%';details.textContent=`App/browser data used: ${formatBytes(usage)}\nEstimated app storage quota: ${quota?formatBytes(quota):'Not reported'}\nThis is not the phone's complete internal storage.`;$('#homeStorage').textContent=quota?formatBytes(quota):'Limited';log('Storage estimate',`${formatBytes(usage)} used in app storage`,'💾');toast('Storage estimate updated')}catch(e){details.textContent=e.message;toast('Storage estimate unavailable')}}
+function checkNetwork(){const online=navigator.onLine;$('#networkValue').textContent=online?'Online':'Offline';$('#networkDetails').textContent=`Browser connection: ${online?'Connected':'No connection detected'}\nConnection type: ${navigator.connection?.effectiveType||'Not exposed'}\nThis checks connectivity only; it does not measure internet speed.`;$('#homeNetwork').textContent=online?'Online':'Offline';log('Network check',online?'Browser reports online':'Browser reports offline','📡');toast('Network status checked')}
+function deviceInfo(){const ua=navigator.userAgent;const info=[`Platform: ${navigator.userAgentData?.platform||navigator.platform||'Not reported'}`,`Browser/WebView: ${ua}`,`Screen: ${screen.width} × ${screen.height}`,`Pixel ratio: ${devicePixelRatio||1}`,`Language: ${navigator.language||'Unknown'}`,`Cores reported: ${navigator.hardwareConcurrency||'Not reported'}`,`Memory hint: ${navigator.deviceMemory?navigator.deviceMemory+' GB':'Not reported'}`,`Online: ${navigator.onLine?'Yes':'No'}`];$('#deviceDetails').textContent=info.join('\n');$('#homePlatform').textContent=navigator.userAgentData?.platform||'Android';log('Device info refreshed','Basic browser-exposed device details','ℹ️')}
+function performanceTest(){const out=$('#perfDetails'),val=$('#perfValue'),btn=$('#perfRun');btn.disabled=true;val.textContent='Running…';out.textContent='Running lightweight JavaScript workload…';setTimeout(()=>{const start=performance.now();let x=0;for(let i=0;i<1800000;i++)x+=(Math.sqrt(i)*Math.sin(i%100));const ms=performance.now()-start;const score=Math.round(1800000/(ms||1));val.textContent=ms.toFixed(0)+' ms';out.textContent=`Completed in ${ms.toFixed(1)} ms.\nRelative loop rate: ${score.toLocaleString()} operations/ms.\nThis is a simple JS test, not a standardized CPU/GPU benchmark. Results vary by device temperature and workload.`;btn.disabled=false;log('Performance test',`Completed in ${ms.toFixed(1)} ms`,'⚡');toast('Performance test complete')},60)}
+function analyzeFiles(files){if(!files.length){$('#fileResult').textContent='No files selected.';return}let total=0;const lines=files.map(f=>{total+=f.size;return `${f.name}\n  ${formatBytes(f.size)} • ${f.type||'Unknown type'}`});$('#fileResult').textContent=`Selected: ${files.length} file(s)\nTotal size: ${formatBytes(total)}\n\n${lines.join('\n\n')}\n\nFiles remain on your device. NexusWard does not upload or delete them.`;log('File analysis',`${files.length} file(s), ${formatBytes(total)} total`,'📁');toast('File analysis complete')}
+function refreshAll(){deviceInfo();if(state.battery)checkBattery();$('#updatedAt').textContent='Updated just now'}
+function setSwitch(el,on){el.classList.toggle('on',on);el.setAttribute('aria-checked',String(on))}
+$$('#bottomNav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$$('[data-tool]').forEach(b=>b.addEventListener('click',()=>{go('tools');const map={battery:checkBattery,storage:checkStorage,performance:performanceTest,files:()=>$('#filePicker').click()};setTimeout(()=>map[b.dataset.tool]?.(),100)}));
+$('#quickRefresh').addEventListener('click',()=>{refreshAll();toast('Overview refreshed')});$('#refreshHero').addEventListener('click',()=>{refreshAll();toast('Overview refreshed')});
+$('#batteryRun').addEventListener('click',checkBattery);$('#storageRun').addEventListener('click',checkStorage);$('#networkRun').addEventListener('click',checkNetwork);$('#perfRun').addEventListener('click',performanceTest);$('#deviceRun').addEventListener('click',deviceInfo);
+$('#chooseFiles').addEventListener('click',()=>$('#filePicker').click());$('#filePicker').addEventListener('change',e=>analyzeFiles([...e.target.files]));$('#clearFiles').addEventListener('click',()=>{$('#fileResult').textContent='No files selected.';$('#filePicker').value='';toast('File result cleared')});
+$('#clearActivity').addEventListener('click',()=>{state.activities=[];store.set('activities',[]);renderActivity();toast('Activity history cleared')});
+$('#themeToggle').addEventListener('click',()=>{setTheme(state.theme==='dark'?'light':'dark');toast('Appearance updated')});
+$('#hapticToggle').addEventListener('click',()=>{state.haptic=!state.haptic;store.set('haptic',state.haptic);setSwitch($('#hapticToggle'),state.haptic);toast('Haptic preference updated')});
+$('#motionToggle').addEventListener('click',()=>{state.reduceMotion=!state.reduceMotion;store.set('reduceMotion',state.reduceMotion);setSwitch($('#motionToggle'),state.reduceMotion);document.documentElement.style.scrollBehavior=state.reduceMotion?'auto':'smooth';toast('Motion preference updated')});
+$('#resetSettings').addEventListener('click',()=>{state.haptic=true;state.reduceMotion=false;store.set('haptic',true);store.set('reduceMotion',false);setSwitch($('#hapticToggle'),true);setSwitch($('#motionToggle'),false);setTheme('dark');toast('Preferences reset')});
+window.addEventListener('resize',()=>requestAnimationFrame(moveGlass));window.addEventListener('online',()=>{$('#homeNetwork').textContent='Online'});window.addEventListener('offline',()=>{$('#homeNetwork').textContent='Offline'});
+setTheme(state.theme);setSwitch($('#hapticToggle'),state.haptic);setSwitch($('#motionToggle'),state.reduceMotion);renderActivity();deviceInfo();checkStorage().catch(()=>{});$('#homeNetwork').textContent=navigator.onLine?'Online':'Offline';requestAnimationFrame(moveGlass);
+})();
+</script>
+</body>
+</html>
