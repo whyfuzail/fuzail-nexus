@@ -4,292 +4,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080c09">
-<title>FUZAIL NEXUS</title>
+<meta name="theme-color" content="#050807">
+<title>NexusWard</title>
 
 <style>
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: #080c09;
-  color: #f2f7f3;
   font-family: Arial, sans-serif;
-  padding: 22px 17px 100px;
-}
-
-:root {
-  --green: #39ff72;
-  --card: #111a14;
-  --muted: #87958b;
+  background:
+    radial-gradient(circle at 15% 10%, #123d2b 0%, transparent 35%),
+    radial-gradient(circle at 90% 60%, #10291e 0%, transparent 35%),
+    #050807;
+  color: white;
+  min-height: 100vh;
+  padding: 24px 18px 115px;
 }
 
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
+  margin: 12px 0 35px;
 }
 
 .logo {
-  font-size: 21px;
-  font-weight: 900;
+  font-size: 25px;
+  font-weight: 800;
   letter-spacing: 1px;
 }
 
-.logo span { color: var(--green); }
+.logo span {
+  color: #65ff9a;
+}
 
-.status {
-  font-size: 10px;
-  color: var(--green);
-  border: 1px solid #225d36;
-  padding: 7px 10px;
-  border-radius: 20px;
+.settings {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  border: 1px solid #ffffff30;
+  background: #ffffff12;
+  backdrop-filter: blur(20px);
+  color: white;
+  font-size: 20px;
 }
 
 .welcome {
-  color: var(--muted);
-  font-size: 13px;
+  color: #9cafa5;
+  font-size: 14px;
 }
 
 h1 {
-  font-size: 27px;
-  margin: 9px 0;
+  font-size: 29px;
+  margin-top: 8px;
 }
 
-h1 span { color: var(--green); }
-
-.subtitle {
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 25px;
+.glass {
+  background: linear-gradient(
+    135deg,
+    #ffffff18,
+    #ffffff05
+  );
+  border: 1px solid #ffffff25;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 8px 30px #00000040,
+              inset 0 1px 1px #ffffff20;
+  border-radius: 24px;
 }
 
-.hero {
-  background: linear-gradient(140deg,#14291a,#0d1710);
-  border: 1px solid #245b34;
-  border-radius: 20px;
-  padding: 23px;
-  margin-bottom: 24px;
+.performance {
+  margin-top: 27px;
+  padding: 25px;
+  text-align: center;
 }
 
-.hero-label {
-  color: var(--green);
-  font-size: 11px;
-  letter-spacing: 2px;
+.performance p {
+  color: #a5b8ad;
+  font-size: 14px;
 }
 
-.hero h2 {
-  font-size: 24px;
-  margin: 13px 0 7px;
+.circle {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  border: 7px solid #65ff9a;
+  box-shadow: 0 0 28px #65ff9a45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 25px auto 15px;
 }
 
-.hero p {
-  color: #9eafa2;
-  font-size: 12px;
-  line-height: 1.6;
+.circle strong {
+  font-size: 35px;
+  color: #65ff9a;
 }
 
-.btn {
-  margin-top: 20px;
-  width: 100%;
-  padding: 14px;
-  border: 0;
-  border-radius: 11px;
-  background: var(--green);
-  color: #061009;
-  font-weight: bold;
+.circle small {
+  color: #a5b8ad;
+}
+
+.status {
+  color: #65ff9a;
   font-size: 13px;
 }
 
 .section-title {
-  font-size: 16px;
-  margin: 25px 0 14px;
+  margin: 35px 0 17px;
+  font-size: 19px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 14px;
 }
 
-.card {
-  background: var(--card);
-  border: 1px solid #1e2c21;
-  border-radius: 15px;
-  padding: 17px 14px;
+.feature {
+  padding: 20px 15px;
   min-height: 125px;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-.card .icon {
-  font-size: 23px;
-  margin-bottom: 13px;
+.feature:active {
+  transform: scale(0.96);
+  background: #65ff9a20;
 }
 
-.card h3 {
-  font-size: 13px;
-  margin-bottom: 6px;
+.feature .emoji {
+  font-size: 27px;
 }
 
-.card p {
-  font-size: 10px;
-  color: var(--muted);
-  line-height: 1.5;
+.feature h3 {
+  font-size: 15px;
+  margin-top: 13px;
 }
 
-.info {
-  margin-top: 20px;
-  padding: 16px;
-  background: #101713;
-  border-radius: 14px;
-  border: 1px solid #26362a;
+.feature p {
+  font-size: 11px;
+  color: #a5b8ad;
+  margin-top: 6px;
 }
 
-.info p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.6;
+.bottom-nav {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  height: 70px;
+  border-radius: 23px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #14221bd9;
+  border: 1px solid #ffffff35;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  box-shadow: 0 10px 35px #00000080;
+}
+
+.nav-item {
+  color: #9aada2;
+  background: none;
+  border: none;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.nav-item span {
+  font-size: 21px;
+}
+
+.nav-item.active {
+  color: #65ff9a;
 }
 
 footer {
   text-align: center;
-  margin-top: 35px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 2;
+  color: #71847a;
+  font-size: 11px;
+  margin-top: 40px;
+  line-height: 1.8;
 }
 
-footer strong {
-  color: var(--green);
-  letter-spacing: 1px;
-}
-
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: #0d140f;
-  border-top: 1px solid #25352a;
-  display: flex;
-  justify-content: space-around;
-  padding: 13px 4px;
-}
-
-nav a {
-  color: #87958b;
-  text-decoration: none;
-  font-size: 10px;
-  text-align: center;
-}
-
-nav a.active { color: var(--green); }
-
-nav span {
-  display: block;
-  font-size: 19px;
-  margin-bottom: 5px;
-}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">FUZAIL <span>NEXUS.</span></div>
-  <div class="status">● DEVICE CARE</div>
+  <div class="logo">NEXUS<span>WARD</span></div>
+  <button class="settings" onclick="showMessage('Settings')">⚙</button>
 </header>
 
-<div class="welcome">WELCOME TO YOUR DEVICE CENTER</div>
-<h1>Take control.<br><span>Stay powerful.</span></h1>
-<p class="subtitle">
-  Your all-in-one Android performance companion.
-</p>
+<p class="welcome">WELCOME BACK</p>
+<h1>Your Device. Your Control.</h1>
 
-<section class="hero">
-  <div class="hero-label">NEXUS PERFORMANCE CENTER</div>
-  <h2>Your phone.<br>Your control.</h2>
-  <p>
-    Monitor your device, explore performance
-    insights and manage your phone smarter.
-  </p>
-  <button class="btn" onclick="showMessage()">
-    EXPLORE DEVICE STATUS →
-  </button>
-</section>
+<div class="glass performance">
+  <p>DEVICE PERFORMANCE</p>
+  <div class="circle">
+    <strong>--</strong>
+    <small>Awaiting data</small>
+  </div>
+  <div class="status">● Dashboard Ready</div>
+</div>
 
 <h2 class="section-title">Your Control Center</h2>
 
 <div class="grid">
-  <div class="card">
-    <div class="icon">⚡</div>
+
+  <div class="glass feature" onclick="showMessage('Performance')">
+    <div class="emoji">⚡</div>
     <h3>Performance</h3>
-    <p>Device performance insights</p>
+    <p>Device overview</p>
   </div>
 
-  <div class="card">
-    <div class="icon">🛡️</div>
+  <div class="glass feature" onclick="showMessage('Security Scan')">
+    <div class="emoji">🛡️</div>
     <h3>Security Scan</h3>
-    <p>Explore app security checks</p>
+    <p>Security dashboard</p>
   </div>
 
-  <div class="card">
-    <div class="icon">🧹</div>
+  <div class="glass feature" onclick="showMessage('Smart Cleaner')">
+    <div class="emoji">🧹</div>
     <h3>Smart Cleaner</h3>
-    <p>Analyse storage usage</p>
+    <p>Storage management</p>
   </div>
 
-  <div class="card">
-    <div class="icon">🎮</div>
+  <div class="glass feature" onclick="showMessage('Gaming Hub')">
+    <div class="emoji">🎮</div>
     <h3>Gaming Hub</h3>
-    <p>Gaming performance insights</p>
+    <p>Gaming dashboard</p>
   </div>
 
-  <div class="card">
-    <div class="icon">🔋</div>
+  <div class="glass feature" onclick="showMessage('Battery Lab')">
+    <div class="emoji">🔋</div>
     <h3>Battery Lab</h3>
     <p>Battery information</p>
   </div>
 
-  <div class="card">
-    <div class="icon">📱</div>
+  <div class="glass feature" onclick="showMessage('Device Info')">
+    <div class="emoji">📱</div>
     <h3>Device Info</h3>
-    <p>Explore device specifications</p>
+    <p>Device details</p>
   </div>
-</div>
 
-<div class="info">
-  <h3 style="font-size:13px;margin-bottom:8px;">
-    NEXUS SYSTEM
-  </h3>
-  <p>
-    Device monitoring and optimisation services
-    will become available as we integrate Android
-    functionality into the application.
-  </p>
 </div>
 
 <footer>
-  <strong>FUZAIL NEXUS</strong><br>
   Designed & Developed by FUZAIL<br>
   © 2026 All Rights Reserved
 </footer>
 
-<nav>
-  <a class="active" href="#"><span>⌂</span>Home</a>
-  <a href="#performance"><span>⚡</span>Boost</a>
-  <a href="#security"><span>🛡</span>Security</a>
-  <a href="#settings"><span>⚙</span>Settings</a>
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="setActive(this,'Home')">
+    <span>⌂</span>Home
+  </button>
+
+  <button class="nav-item" onclick="setActive(this,'Tools')">
+    <span>◈</span>Tools
+  </button>
+
+  <button class="nav-item" onclick="setActive(this,'Activity')">
+    <span>⌁</span>Activity
+  </button>
+
+  <button class="nav-item" onclick="setActive(this,'Settings')">
+    <span>⚙</span>Settings
+  </button>
 </nav>
 
 <script>
-function showMessage() {
-  alert("Welcome to FUZAIL NEXUS! Device integration is coming next.");
+function showMessage(name) {
+  alert(name + " module is coming soon.");
+}
+
+function setActive(button, name) {
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.remove('active');
+  });
+
+  button.classList.add('active');
+
+  if (name !== 'Home') {
+    showMessage(name);
+  }
 }
 </script>
 
 </body>
-</</body>
+</html>
