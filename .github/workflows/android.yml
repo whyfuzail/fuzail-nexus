@@ -1,13 +1,8 @@
-
 name: NexusWard Android Release Build
 
 on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
-jobs:
+  ubuntu-latestbranches:
+      - on:s:
   build:
     runs-on: ubuntu-latest
 
@@ -96,4 +91,4 @@ jobs:
 
       - name: Remove Keystore
         if: always()
-        run: rm -f android/app/nexusward-release.p12
+        run: rm -f android/app/nexusward-reandroid/app/nexusward-release
