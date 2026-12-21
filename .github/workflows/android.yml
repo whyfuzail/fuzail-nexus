@@ -73,7 +73,7 @@ jobs:
                   release {
                       storeFile file("nexusward-release.p12")
                       storeType "PKCS12"
-                name: storePassword System.getenv("KEYSTORE_PASSWORD")
+                      storePassword System.getenv("KEYSTORE_PASSWORD")
                       keyAlias System.getenv("KEY_ALIAS")
                       keyPassword System.getenv("KEY_PASSWORD")
                   }
@@ -87,6 +87,10 @@ jobs:
           EOF
 
       - name: Build Signed APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
