@@ -1,6 +1,9 @@
 
 package com.fuzail.nexus;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.app.Service;
 import android.content.Intent;
 import android.graphics.Color;
@@ -8,150 +11,173 @@ import android.graphics.PixelFormat;
 import android.os.Build;
 import android.os.IBinder;
 import android.view.Gravity;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
-import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.LinearLayout;
+import android.graphics.drawable.GradientDrawable;
 
 public class NexusOverlayService extends Service {
+
+    private static final String CHANNEL_ID = "nexus_edge_panel";
+    private static final int NOTIFICATION_ID = 1001;
 
     private WindowManager windowManager;
     private View floatingButton;
     private View panel;
-    private WindowManager.LayoutParams buttonParams;
-    private boolean panelOpen = false;
 
     @Override
     public void onCreate() {
         super.onCreate();
 
-        windowManager = (WindowManager)
-                getSystemService(WINDOW_SERVICE);
+        createNotificationChannel();
+        startForeground(NOTIFICATION_ID, createNotification());
 
-        createFloatingButton();
+        windowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
+
+        if (Build.VERSION.SDK_INT >= 23 &&
+                !android.provider.Settings.canDrawOverlays(this)) {
+            stopSelf();
+            return;
+        }
+
+        showFloatingButton();
     }
 
-    private WindowManager.LayoutParams createParams(
-            int width, int height, int gravity) {
+    private void createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationChannel channel = new NotificationChannel(
+                    CHANNEL_ID,
+                    "NexusWard Edge Panel",
+                    NotificationManager.IMPORTANCE_LOW
+            );
 
-        int type = Build.VERSION.SDK_INT >= 26
-                ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-                : WindowManager.LayoutParams.TYPE_PHONE;
+            NotificationManager manager =
+                    getSystemService(NotificationManager.class);
 
-        return new WindowManager.LayoutParams(
-                width,
-                height,
-                type,
+            manager.createNotificationChannel(channel);
+        }
+    }
+
+    private Notification createNotification() {
+        Notification.Builder builder;
+
+        if (Build.VERSION.SDK_INT >= 26) {
+            builder = new Notification.Builder(this, CHANNEL_ID);
+        } else {
+            builder = new Notification.Builder(this);
+        }
+
+        return builder
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("NexusWard Edge Panel")
+                .setContentText("Floating controls are active")
+                .setOngoing(true)
+                .build();
+    }
+
+    private GradientDrawable background(int color, int radius) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setColor(color);
+        drawable.setCornerRadius(radius);
+        drawable.setStroke(2, Color.parseColor("#39FF88"));
+        return drawable;
+    }
+
+    private void showFloatingButton() {
+        TextView button = new TextView(this);
+        button.setText("N");
+        button.setTextColor(Color.WHITE);
+        button.setTextSize(20);
+        button.setGravity(Gravity.CENTER);
+        button.setBackground(background(Color.rgb(15, 25, 22), 100));
+
+        WindowManager.LayoutParams params = new WindowManager.LayoutParams(
+                dp(55), dp(55),
+                Build.VERSION.SDK_INT >= 26
+                        ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+                        : WindowManager.LayoutParams.TYPE_PHONE,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
                 PixelFormat.TRANSLUCENT
         );
-    }
 
-    private TextView makeText(String value, int size) {
-        TextView text = new TextView(this);
-        text.setText(value);
-        text.setTextColor(Color.WHITE);
-        text.setTextSize(size);
-        text.setGravity(Gravity.CENTER);
-        text.setPadding(18, 14, 18, 14);
-        return text;
-    }
+        params.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
+        params.x = dp(12);
 
-    private void createFloatingButton() {
-        floatingButton = makeText("N", 20);
-        floatingButton.setBackgroundColor(Color.rgb(20, 110, 75));
+        button.setOnClickListener(v -> togglePanel());
 
-        buttonParams = createParams(58, 58, Gravity.TOP | Gravity.END);
-        buttonParams.x = 12;
-        buttonParams.y = 220;
-
-        floatingButton.setOnTouchListener(new View.OnTouchListener() {
-            private int startX, startY;
-            private float touchX, touchY;
-
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                if (event.getAction() == MotionEvent.ACTION_DOWN) {
-                    startX = buttonParams.x;
-                    startY = buttonParams.y;
-                    touchX = event.getRawX();
-                    touchY = event.getRawY();
-                    return true;
-                }
-
-                if (event.getAction() == MotionEvent.ACTION_MOVE) {
-                    buttonParams.x = startX - (int)
-                            (event.getRawX() - touchX);
-                    buttonParams.y = startY + (int)
-                            (event.getRawY() - touchY);
-
-                    windowManager.updateViewLayout(
-                            floatingButton, buttonParams);
-                    return true;
-                }
-
-                if (event.getAction() == MotionEvent.ACTION_UP) {
-                    if (Math.abs(event.getRawX() - touchX) < 10 &&
-                            Math.abs(event.getRawY() - touchY) < 10) {
-                        togglePanel();
-                    }
-                    return true;
-                }
-                return true;
-            }
-        });
-
-        windowManager.addView(floatingButton, buttonParams);
+        floatingButton = button;
+        windowManager.addView(floatingButton, params);
     }
 
     private void togglePanel() {
-        if (panelOpen) {
-            closePanel();
+        if (panel != null) {
+            windowManager.removeView(panel);
+            panel = null;
             return;
         }
 
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(16, 16, 16, 16);
-        layout.setBackgroundColor(Color.rgb(18, 35, 30));
+        layout.setPadding(dp(18), dp(18), dp(18), dp(18));
+        layout.setBackground(background(Color.rgb(12, 20, 17), dp(20)));
 
-        layout.addView(makeText("NexusWard 2.0", 18));
-        layout.addView(makeText("Gaming", 15));
-        layout.addView(makeText("Tools", 15));
-        layout.addView(makeText("Performance", 15));
+        addItem(layout, "NEXUSWARD EDGE PANEL", 19);
+        addItem(layout, "Gaming", 16);
+        addItem(layout, "Tools", 16);
+        addItem(layout, "Performance", 16);
 
-        TextView close = makeText("CLOSE", 13);
-        close.setOnClickListener(v -> closePanel());
+        TextView close = new TextView(this);
+        close.setText("CLOSE");
+        close.setTextColor(Color.parseColor("#39FF88"));
+        close.setPadding(0, dp(15), 0, dp(5));
+        close.setOnClickListener(v -> togglePanel());
         layout.addView(close);
 
+        WindowManager.LayoutParams params = new WindowManager.LayoutParams(
+                dp(210), WindowManager.LayoutParams.WRAP_CONTENT,
+                Build.VERSION.SDK_INT >= 26
+                        ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+                        : WindowManager.LayoutParams.TYPE_PHONE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                PixelFormat.TRANSLUCENT
+        );
+
+        params.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
+        params.x = dp(12);
+
         panel = layout;
-
-        WindowManager.LayoutParams params =
-                createParams(210, 260, Gravity.CENTER_VERTICAL | Gravity.END);
-
-        params.x = 12;
         windowManager.addView(panel, params);
-        panelOpen = true;
     }
 
-    private void closePanel() {
-        if (panel != null) {
-            windowManager.removeView(panel);
-            panel = null;
-        }
-        panelOpen = false;
+    private void addItem(LinearLayout layout, String value, int size) {
+        TextView item = new TextView(this);
+        item.setText(value);
+        item.setTextColor(Color.WHITE);
+        item.setTextSize(size);
+        item.setPadding(0, dp(10), 0, dp(10));
+        layout.addView(item);
+    }
+
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density);
     }
 
     @Override
     public void onDestroy() {
-        closePanel();
+        if (windowManager != null) {
+            if (panel != null) {
+                windowManager.removeView(panel);
+                panel = null;
+            }
 
-        if (floatingButton != null) {
-            windowManager.removeView(floatingButton);
-            floatingButton = null;
+            if (floatingButton != null) {
+                windowManager.removeView(floatingButton);
+                floatingButton = null;
+            }
         }
 
+        stopForeground(true);
         super.onDestroy();
     }
 
