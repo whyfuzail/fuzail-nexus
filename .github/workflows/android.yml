@@ -30,13 +30,86 @@ jobs:
         run: |
           test -f www/index.html
           test -s www/index.html
-          echo "Web assets verified."
+          test -f native/android/com/fuzail/nexus/NexusOverlayService.java
+          test -f native/android/com/fuzail/nexus/NexusOverlayPlugin.java
+          test -f native/android/com/fuzail/nexus/MainActivity.java
+          echo "Project files verified."
 
       - name: Install Dependencies
         run: npm install
 
       - name: Add Android Platform
         run: npx cap add android
+
+      - name: Integrate Native Android Files
+        run: |
+          mkdir -p android/app/src/main/java/com/fuzail/nexus
+
+          cp native/android/com/fuzail/nexus/*.java \
+            android/app/src/main/java/com/fuzail/nexus/
+
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          path = "android/app/src/main/AndroidManifest.xml"
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+
+          android = "{http://schemas.android.com/apk/res/android}"
+          tree = ET.parse(path)
+          root = tree.getroot()
+
+          permissions = [
+              "android.permission.SYSTEM_ALERT_WINDOW",
+              "android.permission.FOREGROUND_SERVICE",
+              "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+              "android.permission.POST_NOTIFICATIONS"
+          ]
+
+          for permission in permissions:
+              exists = any(
+                  item.get(android + "name") == permission
+                  for item in root.findall("uses-permission")
+              )
+              if not exists:
+                  ET.SubElement(root, "uses-permission", {
+                      android + "name": permission
+                  })
+
+          application = root.find("application")
+          if application is None:
+              raise RuntimeError("Application element not found")
+
+          service_name = "com.fuzail.nexus.NexusOverlayService"
+
+          service = None
+          for item in application.findall("service"):
+              if item.get(android + "name") == service_name:
+                  service = item
+                  break
+
+          if service is None:
+              service = ET.SubElement(application, "service")
+
+          service.set(android + "name", service_name)
+          service.set(android + "enabled", "true")
+          service.set(android + "exported", "false")
+          service.set(android + "foregroundServiceType", "specialUse")
+
+          property_name = "android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+          found = any(
+              item.get(android + "name") == property_name
+              for item in service.findall("property")
+          )
+
+          if not found:
+              ET.SubElement(service, "property", {
+                  android + "name": property_name,
+                  android + "value": "User-visible NexusWard floating controls"
+              })
+
+          tree.write(path, encoding="utf-8", xml_declaration=True)
+          print("Native service and permissions registered.")
+          PY
 
       - name: Generate Android App Icons
         run: npx capacitor-assets generate --android
