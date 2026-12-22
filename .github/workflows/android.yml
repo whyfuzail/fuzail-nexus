@@ -28,23 +28,12 @@ jobs:
 
       - name: Verify Project Structure
         run: |
-          echo "Repository:"
-          pwd
-          echo "Root files:"
-          ls -la
-          echo "Checking web assets:"
-          ls -la www
           test -f www/index.html
           test -s www/index.html
           echo "Web assets verified."
 
       - name: Install Dependencies
         run: npm install
-
-      - name: Verify Capacitor Config
-        run: |
-          test -f capacitor.config.json
-          cat capacitor.config.json
 
       - name: Add Android Platform
         run: npx cap add android
@@ -62,12 +51,12 @@ jobs:
           test -n "$KEYSTORE_BASE64"
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/nexusward-release.p12
           test -s android/app/nexusward-release.p12
-          echo "Keystore verified."
 
       - name: Verify Release Keystore
         env:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
+          test -n "$KEYSTORE_PASSWORD"
           openssl pkcs12 \
             -in android/app/nexusward-release.p12 \
             -info \
@@ -106,6 +95,10 @@ jobs:
 
       - name: Build Signed APK
         working-directory: android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease
