@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d0b">
+<title>NexusWard 2.0</title>
+<style>
+:root{--bg:#080d0b;--panel:rgba(22,32,27,.72);--panel2:rgba(30,43,36,.72);--line:rgba(196,255,218,.12);--green:#83f5a5;--muted:#91a198;--white:#f2f8f3;--shadow:0 18px 55px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#183323 0,transparent 34%),radial-gradient(ellipse at 0% 55%,#102219 0,transparent 35%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 calc(100px + env(safe-area-inset-bottom));overflow-x:hidden}
+button,input{font:inherit}button{color:inherit}.wrap{max-width:760px;margin:auto;padding:18px 16px 30px}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 22px}.brand{font-size:19px;font-weight:800;letter-spacing:.11em}.brand span{color:var(--green)}.sub{font-size:10px;color:var(--muted);letter-spacing:.16em;margin-top:4px}.pill{border:1px solid var(--line);background:rgba(255,255,255,.045);padding:8px 11px;border-radius:99px;font-size:10px;color:var(--green);letter-spacing:.08em}
+.page{display:none;animation:enter .32s cubic-bezier(.2,.8,.2,1)}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+h1{font-size:29px;line-height:1.1;margin:4px 0 8px;letter-spacing:-.04em}h2{font-size:17px;margin:0 0 13px}p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}.eyebrow{font-size:10px;color:var(--green);letter-spacing:.17em;font-weight:700;margin-bottom:9px}
+.glass{background:linear-gradient(145deg,rgba(37,54,44,.78),rgba(15,23,19,.78));border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.hero{padding:20px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-65px;top:-80px;background:rgba(112,245,157,.12);filter:blur(8px)}.hero h1{max-width:270px}.hero .actions{display:flex;gap:9px;margin-top:18px;position:relative;z-index:1}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.07);padding:11px 14px;border-radius:14px;font-size:12px;font-weight:650;cursor:pointer}.btn.primary{background:var(--green);color:#07110a;border-color:transparent}.btn:active,.tile:active{transform:scale(.97)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:13px 0}.stat{padding:14px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em}.stat strong{font-size:22px;display:block;margin:7px 0 2px}.stat em{font-style:normal;color:var(--green);font-size:10px}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 19px}.meter{padding:13px}.meter-head{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.track{height:5px;background:#26352c;border-radius:10px;margin-top:12px;overflow:hidden}.track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#42b96e,var(--green));border-radius:10px}
+.section{margin:22px 1px 12px;display:flex;align-items:center;justify-content:space-between}.section span{font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:15px;min-height:112px;cursor:pointer;transition:transform .18s,background .18s}.ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(131,245,165,.1);color:var(--green);font-size:17px;margin-bottom:12px}.tile b{font-size:13px;display:block;margin-bottom:4px}.tile small{font-size:10px;color:var(--muted);line-height:1.4;display:block}
+.panel{padding:17px;margin-top:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row+.row{margin-top:15px}.row b{font-size:13px}.row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.select,.textinput{background:#111b15;border:1px solid var(--line);border-radius:12px;color:var(--white);padding:10px 12px;outline:none;max-width:145px}.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}.seg button{flex:1;min-width:65px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:11px;padding:10px 7px;font-size:11px;color:var(--muted)}.seg button.on{background:rgba(131,245,165,.16);border-color:rgba(131,245,165,.5);color:var(--green)}
+.range{width:100%;accent-color:var(--green);margin:14px 0 3px}.note{font-size:11px;color:#a4b2a9;background:rgba(255,255,255,.035);border:1px solid var(--line);padding:12px;border-radius:13px;line-height:1.5;margin-top:12px}
+.dock{display:flex;gap:8px;overflow:auto;padding:4px 1px 8px;scrollbar-width:none}.dock::-webkit-scrollbar{display:none}.dock button{white-space:nowrap;border:1px solid var(--line);background:rgba(255,255,255,.055);border-radius:14px;padding:11px 13px;font-size:11px;color:#d5e1d8}
+.nav{position:fixed;z-index:20;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,560px);display:flex;justify-content:space-around;gap:3px;padding:7px;border-radius:22px;background:rgba(17,26,21,.82);border:1px solid rgba(198,255,218,.17);box-shadow:0 14px 50px #0009;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+.nav button{position:relative;border:0;background:transparent;color:#8fa097;border-radius:16px;flex:1;padding:9px 3px;font-size:10px;display:grid;gap:4px;place-items:center}.nav button span{font-size:17px}.nav button.active{color:var(--green);background:rgba(131,245,165,.12)}.nav button.active:after{content:"";position:absolute;bottom:3px;width:16px;height:2px;border-radius:3px;background:var(--green)}
+.toggle{width:42px;height:24px;border-radius:99px;border:1px solid var(--line);background:#25332a;padding:3px;cursor:pointer}.toggle i{display:block;width:16px;height:16px;border-radius:50%;background:#9ba99f;transition:.2s}.toggle.on{background:#285b3a}.toggle.on i{transform:translateX(17px);background:var(--green)}
+.footer{text-align:center;color:#718078;font-size:10px;line-height:1.7;padding:25px 0 8px}.footer strong{display:block;color:#d5e0d8;font-family:Georgia,serif;font-size:17px;font-style:italic;font-weight:400;letter-spacing:.02em}
+.toast{position:fixed;z-index:40;left:50%;bottom:100px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#d9ffe4;color:#07110a;padding:11px 15px;border-radius:13px;font-size:12px;font-weight:650;transition:.25s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><div class="brand">NEXUS<span>WARD</span> 2.0</div><div class="sub">PERFORMANCE · GAMING · CONTROL</div></div><div class="pill">● SYSTEM HUB</div></header>
+
+<main>
+<section class="page active" id="home">
+<div class="glass hero"><div class="eyebrow">WELCOME BACK</div><h1>Your phone.<br><span style="color:var(--green)">Your control.</span></h1><p>A clean control center for gaming sessions, device tools and everyday shortcuts.</p><div class="actions"><button class="btn primary" onclick="go('gaming')">Open Gaming</button><button class="btn" onclick="go('tools')">Explore Tools</button></div></div>
+<div class="section"><h2>Device overview</h2><span>LIVE DATA WHEN SUPPORTED</span></div>
+<div class="stats"><div class="glass stat"><small>FPS</small><strong>—</strong><em>Game overlay unavailable</em></div><div class="glass stat"><small>RAM</small><strong id="ramValue">—</strong><em id="ramStatus">Browser data limited</em></div><div class="glass stat"><small>BATTERY</small><strong id="batteryValue">—</strong><em id="batteryStatus">Checking support</em></div><div class="glass stat"><small>NETWORK</small><strong id="networkValue">—</strong><em>Connection type</em></div></div>
+<div class="meters"><div class="glass meter"><div class="meter-head"><b>CPU</b><span>Not exposed</span></div><div class="track"><i></i></div></div><div class="glass meter"><div class="meter-head"><b>GPU</b><span>Not exposed</span></div><div class="track"><i></i></div></div></div>
+<div class="section"><h2>Quick access</h2><span>YOUR SHORTCUTS</span></div>
+<div class="dock"><button onclick="go('gaming')">🎮 Gaming</button><button onclick="go('tools')">🧰 Tools</button><button onclick="go('activity')">◷ Activity</button><button onclick="go('settings')">⚙ Settings</button></div>
+<div class="footer">NexusWard 2.0<br>Designed &amp; developed by<strong>Fuzail</strong></div>
+</section>
+
+<section class="page" id="gaming">
+<div class="eyebrow">GAMING CONTROL CENTER</div><h1>Gaming Zone</h1><p>Session tools and supported performance controls in one place.</p>
+<div class="glass panel"><div class="row"><div><b>Gaming session</b><small id="timerText">Ready when you are</small></div><button class="btn primary" id="timerBtn" onclick="toggleTimer()">Start</button></div></div>
+<div class="section"><h2>Performance profile</h2><span>APP-SIDE PROFILE</span></div>
+<div class="glass panel"><div class="seg" id="profiles"><button class="on" data-profile="Performance">Performance</button><button data-profile="Balanced">Balanced</button><button data-profile="Battery Saver">Battery Saver</button></div><div class="note" id="profileNote">Performance profile selected. This changes NexusWard's own session preferences; it cannot force another game's CPU/GPU or FPS.</div></div>
+<div class="section"><h2>FPS target preference</h2><span>SUPPORTED DISPLAY OPTIONS</span></div>
+<div class="glass panel"><div class="row"><div><b>Preferred frame-rate target</b><small id="fpsLabel">60 FPS preference</small></div><select class="select" id="fpsSelect"><option>20</option><option>30</option><option>40</option><option>50</option><option selected>60</option><option>90</option><option>120</option><option>144</option><option>165</option><option>240</option></select></div><div class="note">This saves your preference only. Actual FPS depends on the phone display, game settings and hardware. NexusWard cannot unlock or force FPS in other games.</div></div>
+<div class="section"><h2>Gaming tools</h2></div>
+<div class="grid">
+<div class="glass tile" onclick="startTouchTest()"><div class="ico">✣</div><b>Touch test</b><small>Open a multi-touch test surface.</small></div>
+<div class="glass tile" onclick="go('tools');toast('Open the tools page for device utilities.')"><div class="ico">▤</div><b>Device monitor</b><small>View supported device information.</small></div>
+<div class="glass tile" onclick="toast('Game shortcuts can be added through the Game Library option when native app access is implemented.')"><div class="ico">🎮</div><b>Game library</b><small>Game shortcuts — coming next.</small></div>
+<div class="glass tile" onclick="toast('Voice effects are available only inside supported in-app recording; system-wide game voice changing is not supported.')"><div class="ico">♫</div><b>Voice effects</b><small>In-app voice effects roadmap.</small></div>
+</div>
+<div id="touchArea" class="glass panel" style="display:none;min-height:130px;touch-action: none;margin-top:12px"><div class="row"><b>Touch test area</b><button class="btn" onclick="closeTouchTest()">Close</button></div><p style="margin-top:12px">Touch and move your fingers here. Active touch points: <b id="touchCount" style="color:var(--green)">0</b></p></div>
+</section>
+
+<section class="page" id="tools">
+<div class="eyebrow">PHONE UTILITIES</div><h1>Tools</h1><p>Practical utilities without pretending to have access Android does not provide.</p>
+<div class="grid" style="margin-top:17px">
+<div class="glass tile" onclick="showBattery()"><div class="ico">🔋</div><b>Battery info</b><small>Check battery API support.</small></div>
+<div class="glass tile" onclick="showStorage()"><div class="ico">▣</div><b>Storage info</b><small>Estimate browser storage quota.</small></div>
+<div class="glass tile" onclick="brightnessInfo()"><div class="ico">☼</div><b>Brightness</b><small>Open display settings guidance.</small></div>
+<div class="glass tile" onclick="startRecorder()"><div class="ico">●</div><b>Screen recording</b><small>Use Android's screen-capture picker.</small></div>
+<div class="glass tile" onclick="voiceRecord()"><div class="ico">♫</div><b>Voice recorder</b><small>Record audio with microphone permission.</small></div>
+<div class="glass tile" onclick="cleanInfo()"><div class="ico">✧</div><b>Safe cleaner</b><small>Find cleanup options; no silent deletion.</small></div>
+<div class="glass tile" onclick="toast('Network type: '+(navigator.connection?.effectiveType||'Not available'))"><div class="ico">⌁</div><b>Network info</b><small>Connection type if exposed.</small></div>
+<div class="glass tile" onclick="toast('Flashlight control requires native Android support; this web version cannot toggle it reliably.')"><div class="ico">☼</div><b>Flashlight</b><small>Native support required.</small></div>
+<div class="glass tile" onclick="toast('QR scanner will be added with a native camera flow and permission.')"><div class="ico">▦</div><b>QR scanner</b><small>Camera integration roadmap.</small></div>
+</div>
+<div class="glass panel"><div class="row"><div><b>Bypass charging</b><small>Requires manufacturer-supported hardware and privileged integration.</small></div><span class="pill">UNAVAILABLE</span></div></div>
+</section>
+
+<section class="page" id="activity">
+<div class="eyebrow">YOUR USAGE</div><h1>Activity</h1><p>Session activity recorded by this app on this device.</p>
+<div class="glass panel"><div class="row"><div><b>Current gaming session</b><small id="activityTimer">No active session</small></div><span class="pill" id="sessionState">IDLE</span></div></div>
+<div class="glass panel"><b style="font-size:13px">Recent activity</b><div id="activityList" style="margin-top:12px;color:var(--muted);font-size:12px">No activity yet. Start a gaming session to see it here.</div></div>
+<div class="note">Activity is kept for this page session. Persistent history can be added later with a privacy-conscious local storage implementation.</div>
+</section>
+
+<section class="page" id="settings">
+<div class="eyebrow">PERSONALIZE YOUR EXPERIENCE</div><h1>Settings</h1><p>Control the app's appearance and optional features.</p>
+<div class="glass panel">
+<div class="row"><div><b>Liquid Glass interface</b><small>Translucent panels and blur effects.</small></div><div class="toggle on" role="switch" aria-checked="true" onclick="toggleSetting(this,'glass')"><i></i></div></div>
+<div class="row"><div><b>Haptic feedback</b><small>Light vibration on supported interactions.</small></div><div class="toggle" role="switch" aria-checked="false" onclick="toggleSetting(this,'haptics')"><i></i></div></div>
+<div class="row"><div><b>Floating Edge Panel</b><small>Optional native overlay. Requires Android integration and user permission.</small></div><div class="toggle" role="switch" aria-checked="false" onclick="edgeToggle(this)"><i></i></div></div>
+<div class="row"><div><b>Reduce animations</b><small>Use simpler transitions for smoother navigation.</small></div><div class="toggle" role="switch" aria-checked="false" onclick="toggleSetting(this,'reduce')"><i></i></div></div>
+</div>
+<div class="glass panel"><h2>Display brightness</h2><p>Android system brightness is controlled by the operating system. NexusWard can guide you to display settings, but this web app cannot change global brightness.</p><button class="btn" style="margin-top:13px" onclick="brightnessInfo()">Brightness settings info</button></div>
+<div class="glass panel"><h2>About NexusWard</h2><div class="row"><div><b>NexusWard 2.0</b><small>Gaming · Performance · Control</small></div><span class="pill">V2.0</span></div><div style="text-align:center;border-top:1px solid var(--line);margin-top:16px;padding-top:16px"><small style="color:var(--muted)">Designed &amp; developed by</small><div style="font:italic 22px Georgia,serif;color:#d6e5da;margin-top:5px">Fuzail</div><small style="color:#718078">© 2026</small></div></div>
+<div class="note">Floating overlay, system-wide voice changing, true CPU/GPU telemetry, forced FPS controls and bypass charging need native Android/OEM support. They are not simulated here.</div>
+</section>
+</main>
+</div>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button>
+<button data-page="gaming" onclick="go('gaming')"><span>🎮</span>Gaming</button>
+<button data-page="tools" onclick="go('tools')"><span>▦</span>Tools</button>
+<button data-page="activity" onclick="go('activity')"><span>◷</span>Activity</button>
+<button data-page="settings" onclick="go('settings')"><span>⚙</span>Settings</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const pages=[...document.querySelectorAll('.page')], navs=[...document.querySelectorAll('.nav button')];
+let startedAt=0, elapsed=0, timerInterval=null, active=false, events=[];
+function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));navs.forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'});if(id==='activity')renderActivity();if(navigator.vibrate&&window.nwHaptics)navigator.vibrate(8)}
+let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function log(msg){events.unshift({msg,time:new Date().toLocaleTimeString()});events=events.slice(0,12);renderActivity()}
+function formatTime(s){let h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0')}
+function toggleTimer(){if(!active){active=true;startedAt=Date.now();document.getElementById('timerBtn').textContent='Stop';document.getElementById('timerText').textContent='Session in progress';document.getElementById('sessionState').textContent='ACTIVE';log('Gaming session started');timerInterval=setInterval(()=>{let s=elapsed+Math.floor((Date.now()-startedAt)/1000);document.getElementById('timerText').textContent=formatTime(s);document.getElementById('activityTimer').textContent=formatTime(s)},1000)}else{elapsed+=Math.floor((Date.now()-startedAt)/1000);active=false;clearInterval(timerInterval);document.getElementById('timerBtn').textContent='Start';document.getElementById('timerText').textContent='Last session: '+formatTime(elapsed);document.getElementById('sessionState').textContent='IDLE';log('Gaming session stopped · '+formatTime(elapsed))}}
+document.querySelectorAll('#profiles button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#profiles button').forEach(x=>x.classList.remove('on'));b.classList.add('on');let msg={Performance:'Performance profile selected. This changes NexusWard preferences only; it cannot overclock your phone.',Balanced:'Balanced profile selected. Use this as a general session preference.', 'Battery Saver':'Battery Saver profile selected. Consider reducing in-game graphics and screen brightness.'};document.getElementById('profileNote').textContent=msg[b.dataset.profile];log(b.dataset.profile+' profile selected')}));
+document.getElementById('fpsSelect').addEventListener('change',e=>{document.getElementById('fpsLabel').textContent=e.target.value+' FPS preference';log('FPS preference set to '+e.target.value);});
+function renderActivity(){let el=document.getElementById('activityList');el.innerHTML=events.length?events.map(x=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)"><span>'+x.msg+'</span><small>'+x.time+'</small></div>').join(''):'No activity yet. Start a gaming session to see it here.'}
+function startTouchTest(){document.getElementById('touchArea').style.display='block';document.getElementById('touchArea').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function closeTouchTest(){document.getElementById('touchArea').style.display='none'}
+const ta=document.getElementById('touchArea');['touchstart','touchmove','touchend','touchcancel'].forEach(ev=>ta.addEventListener(ev,e=>{e.preventDefault();document.getElementById('touchCount').textContent=e.touches.length},{passive:false}));
+async function showBattery(){if(!navigator.getBattery){toast('Battery details are not exposed by this browser.');return}try{let b=await navigator.getBattery();toast('Battery: '+Math.round(b.level*100)+'% · '+(b.charging?'Charging':'Not charging'))}catch(e){toast('Battery information unavailable.')}}
+async function showStorage(){if(navigator.storage?.estimate){let s=await navigator.storage.estimate();toast('App storage estimate: '+(s.usage/1048576).toFixed(1)+' MB used of '+(s.quota/1048576).toFixed(0)+' MB quota')}else toast('Storage estimate not supported.')}
+function brightnessInfo(){toast('Use Android Settings → Display → Brightness. System brightness needs native permission/integration.')}
+function cleanInfo(){toast('Safe cleaner: review Android Settings → Storage. NexusWard will not delete personal files automatically.')}
+async function startRecorder(){if(!navigator.mediaDevices?.getDisplayMedia){toast('Screen capture is not supported in this WebView. Native Android screen recording integration is required.');return}try{let stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});toast('Screen capture started. Use Android/browser controls to stop.');stream.getTracks().forEach(t=>t.addEventListener('ended',()=>toast('Screen capture stopped.')))}catch(e){toast('Screen capture cancelled or unavailable.')}}
+async function voiceRecord(){if(!navigator.mediaDevices?.getUserMedia){toast('Microphone recording is not supported here.');return}try{let s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());toast('Microphone permission works. Voice effects need an audio-processing recorder module.')}catch(e){toast('Microphone permission denied or unavailable.')}}
+function toggleSetting(el,key){el.classList.toggle('on');let on=el.classList.contains('on');el.setAttribute('aria-checked',String(on));if(key==='haptics')window.nwHaptics=on;if(key==='reduce'){document.body.classList.toggle('reduce-motion',on);document.documentElement.style.scrollBehavior=on?'auto':'smooth';document.querySelectorAll('.page').forEach(p=>p.style.animation=on?'none':'');}if(key==='glass'){document.querySelectorAll('.glass').forEach(x=>x.style.backdropFilter=on?'blur(22px)':'none')}toast((key==='reduce'?'Reduce animations':key==='glass'?'Liquid Glass':'Haptic feedback')+(on?' enabled':' disabled'))}
+async function edgeToggle(el) {
+    const plugin = window.Capacitor?.Plugins?.NexusOverlay;
+
+    if (!plugin) {
+        toast('Native overlay plugin unavailable. Please reinstall the updated APK.');
+        return;
+    }
+
+    const isOn = el.classList.contains('on');
+
+    try {
+        if (isOn) {
+            await plugin.stopPanel();
+            el.classList.remove('on');
+            el.setAttribute('aria-checked', 'false');
+            toast('Floating Edge Panel stopped.');
+            return;
+        }
+
+        const permission = await plugin.checkPermission();
+
+        if (!permission.granted) {
+            await plugin.requestPermission();
+            toast('Allow Display over other apps, return here and tap the toggle again.');
+            return;
+        }
+
+        await plugin.startPanel();
+
+        el.classList.add('on');
+        el.setAttribute('aria-checked', 'true');
+        toast('Floating Edge Panel started!');
+
+    } catch (error) {
+        el.classList.remove('on');
+        el.setAttribute('aria-checked', 'false');
+        toast('Could not start Edge Panel: ' + (error.message || 'Unknown error'));
+    }
+}
+if(navigator.connection){document.getElementById('networkValue').textContent=(navigator.connection.effectiveType||'—').toUpperCase()}
+if(navigator.getBattery){navigator.getBattery().then(b=>{document.getElementById('batteryValue').textContent=Math.round(b.level*100)+'%';document.getElementById('batteryStatus').textContent=b.charging?'Charging':'On battery';b.addEventListener('levelchange',()=>document.getElementById('batteryValue').textContent=Math.round(b.level*100)+'%')}).catch(()=>{})}
+if(performance.memory){document.getElementById('ramValue').textContent=Math.round(performance.memory.usedJSHeapSize/1048576)+' MB';document.getElementById('ramStatus').textContent='WebView JS heap only'}
+</script>
+</body>
+</html>
