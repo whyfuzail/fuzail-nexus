@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="color-scheme" content="dark light">
+<title>NexusWard | Beyond Performance.</title>
+<style>
+:root{--bg:#0a0b0d;--bg2:#121417;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.09);--stroke:rgba(255,255,255,.1);--ink:#eef1f6;--mute:#8d96a5;--blue:#2d7dff;--blue2:#72aaff;--silver:#c8cfd9;--good:#3ddc97;--warn:#ffb84d;--bad:#ff5d6c;--shadow:0 14px 40px rgba(0,0,0,.45)}
+:root[data-theme=light]{--bg:#eceff3;--bg2:#dfe4ea;--card:rgba(255,255,255,.72);--card2:rgba(255,255,255,.95);--stroke:rgba(12,22,40,.11);--ink:#0c1118;--mute:#586271;--blue:#0e5cf5;--blue2:#3f86ff;--silver:#7a8493;--good:#139a64;--warn:#b86e00;--bad:#d33145;--shadow:0 12px 30px rgba(30,50,90,.14)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Google Sans","Product Sans",Roboto,"Segoe UI Variable",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(70% 38% at 50% -6%,color-mix(in srgb,var(--blue) 28%,transparent),transparent 72%),radial-gradient(50% 30% at 100% 100%,color-mix(in srgb,var(--silver) 14%,transparent),transparent 70%)}
+.app{position:relative;height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 18px 8px}
+.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#1a1d22,#0b0c0e);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 18px rgba(45,125,255,.25)}
+.brand b{display:block;font-size:17px;letter-spacing:.06em;font-weight:700}
+.brand span{font-size:12px;color:var(--mute);letter-spacing:.04em}
+.ibtn{margin-left:auto;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--card);border:1px solid var(--stroke);color:var(--silver)}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 16px calc(110px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.view{display:none}.view.on{display:block}
+h2{font-size:15px;font-weight:600;margin:22px 4px 10px;color:var(--silver)}
+h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.mute{color:var(--mute)}.small{font-size:12.5px;line-height:1.5}
+p{font-size:14px;line-height:1.55}
+.card,.tile,.sheetbody,.hero{background:var(--card);border:1px solid var(--stroke);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:var(--shadow)}
+.card{border-radius:22px;padding:16px;margin-bottom:12px}
+.hero{border-radius:34px;padding:22px 18px 20px;text-align:center;margin-top:6px}
+.ringwrap{position:relative;width:230px;height:230px;margin:0 auto}
+.ring{width:100%;height:100%}
+.ring circle{fill:none}
+.ring .ticks{stroke:var(--silver);stroke-width:5;stroke-dasharray:1.4 7.6;opacity:.35}
+.ring .track{stroke:var(--stroke);stroke-width:12}
+.ring .arc{stroke:url(#fxg);stroke-width:12;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transform-box:fill-box;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)}
+.ringc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.score{font-size:62px;font-weight:300;letter-spacing:-.03em;line-height:1}
+.stat{font-size:14px;color:var(--silver);margin-top:6px;letter-spacing:.04em}
+.cta{position:relative;overflow:hidden;width:100%;height:60px;margin-top:14px;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;letter-spacing:.14em;font-size:15px;color:#fff;background:linear-gradient(135deg,#1457d8,#2d7dff 55%,#79adff);box-shadow:0 10px 30px rgba(45,125,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.cta::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sheen 4.2s ease-in-out infinite}
+.cta:active{transform:scale(.985)}
+@keyframes sheen{0%,55%{left:-80px}100%{left:120%}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tile{border-radius:20px;padding:14px;text-align:left;display:block;width:100%}
+.tile .ti{color:var(--blue2);margin-bottom:10px;display:block}
+.tile .tv{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.tile .tt{font-size:12.5px;color:var(--mute);margin-top:2px}
+.tile .ts{font-size:11.5px;color:var(--mute);margin-top:8px;line-height:1.4}
+.bar{height:6px;border-radius:9px;background:var(--stroke);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.seg{display:flex;height:10px;border-radius:9px;overflow:hidden;background:var(--stroke);margin:12px 0 8px}
+.seg i{display:block;height:100%}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool{border-radius:18px;padding:14px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--stroke);text-align:left;font-size:14px;font-weight:500}
+.tool svg{color:var(--blue2);flex:none}
+.rec{display:flex;gap:12px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--stroke);margin-bottom:10px}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none;background:var(--mute)}
+.dot.good{background:var(--good)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+.rec b{display:block;font-size:14.5px;margin-bottom:2px}
+.rec p{font-size:13px;color:var(--mute)}
+.lnk{color:var(--blue2);font-weight:600;font-size:13px;margin-top:8px;display:inline-block}
+.btn{height:48px;padding:0 20px;border-radius:16px;font-weight:600;font-size:14px;background:linear-gradient(135deg,#1a5fe6,#2d7dff);color:#fff;box-shadow:0 6px 18px rgba(45,125,255,.3);margin-top:10px}
+.btn.ghost{background:var(--card2);color:var(--ink);box-shadow:none;border:1px solid var(--stroke)}
+.btn.danger{background:linear-gradient(135deg,#c72a3d,#ff5d6c);box-shadow:0 6px 18px rgba(255,93,108,.25)}
+.btn.sm{height:38px;padding:0 14px;font-size:13px;border-radius:12px;margin-top:0}
+.btn.block{width:100%}
+.btns{display:flex;gap:10px;margin-top:14px}.btns .btn{flex:1;margin-top:0}
+.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}
+.big{font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1}
+.val{font-size:20px;font-weight:600;text-align:right}
+.kv>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--stroke);font-size:14px}
+.kv>div:first-child{border-top:0}.kv span:first-child{color:var(--mute);flex:none}.kv span:last-child{text-align:right;word-break:break-word}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--card2);border:1px solid var(--stroke)}
+.chip.good{color:var(--good)}.chip.warn{color:var(--warn)}.chip.bad{color:var(--bad)}
+canvas.chart{width:100%;height:130px;display:block;margin-top:12px;touch-action:pan-y}
+canvas.stress{width:100%;height:160px;display:block;margin-top:12px;border-radius:16px;background:#050608}
+.list>button,.list>a{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:14px 4px;border-top:1px solid var(--stroke);font-size:14.5px;text-align:left}
+.list>button:first-child{border-top:0}.list svg{color:var(--mute);flex:none}
+.switch{width:50px;height:30px;border-radius:99px;background:var(--stroke);position:relative;flex:none;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch.on{background:var(--blue)}.switch.on::after{transform:translateX(20px)}
+.segc{display:flex;background:var(--stroke);border-radius:14px;padding:3px;gap:3px}
+.segc button{flex:1;height:36px;border-radius:11px;font-size:13px;font-weight:600;color:var(--mute)}
+.segc button.on{background:var(--card2);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+nav{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--bg2) 78%,transparent);border:1px solid var(--stroke);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:var(--shadow);z-index:5}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 7px;border-radius:20px;font-size:11px;color:var(--mute);transition:color .2s,background .2s}
+nav button.on{color:var(--ink);background:var(--card2)}nav button.on svg{color:var(--blue2)}
+.page{position:fixed;inset:0;z-index:20;background:var(--bg);transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.page.on{transform:none;visibility:visible}
+.phead{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 16px 8px;max-width:560px;width:100%;margin:0 auto}
+.phead h1{font-size:19px;font-weight:600}.phead .ibtn{margin:0}
+.pbody{flex:1;overflow-y:auto;padding:8px 16px 40px;max-width:560px;width:100%;margin:0 auto}
+#sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;opacity:0;transition:opacity .25s}
+#sheet.on{visibility:visible;opacity:1}
+#scrim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheetbody{position:relative;width:100%;max-width:560px;max-height:88%;overflow-y:auto;border-radius:30px 30px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));background:var(--bg2);transform:translateY(40px);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#sheet.on .sheetbody{transform:none}
+.steps{list-style:none;margin-top:14px}
+.steps li{display:flex;align-items:center;gap:12px;padding:11px 0;font-size:14px;color:var(--mute);border-top:1px solid var(--stroke)}
+.steps li:first-child{border-top:0}
+.steps i{width:18px;height:18px;border-radius:50%;border:2px solid var(--stroke);flex:none}
+.steps li.run{color:var(--ink)}.steps li.run i{border-color:var(--blue);border-top-color:transparent;animation:spin .8s linear infinite}
+.steps li.ok{color:var(--ink)}.steps li.ok i{background:var(--good);border-color:var(--good)}
+.steps em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--mute)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pr{display:flex;justify-content:space-between;font-size:13.5px;margin-top:12px}.pr small{color:var(--mute);font-size:12px;display:block;margin-top:2px}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--card2);color:var(--ink);border:1px solid var(--stroke);padding:12px 18px;border-radius:16px;font-size:13.5px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:88%;text-align:center;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#splash{position:fixed;inset:0;z-index:99;background:#0a0b0d;display:grid;place-content:center;text-align:center;gap:18px;transition:opacity .6s;color:#eef1f6}
+#splash.off{opacity:0;pointer-events:none}
+#splash svg{margin:0 auto}
+#splash .lg path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.6,0,.2,1) forwards}
+#splash .lg path:nth-child(2){animation-delay:.25s}#splash .lg path:nth-child(3){animation-delay:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+#splash b{font-size:26px;letter-spacing:.2em;opacity:0;animation:fade .6s .9s forwards}
+#splash span{font-size:13px;letter-spacing:.3em;color:#c8cfd9;opacity:0;animation:fade .6s 1.15s forwards}
+@keyframes fade{to{opacity:1}}
+:root[data-motion=reduce] *{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+:root[data-motion=reduce] #splash .lg path{stroke-dashoffset:0}:root[data-motion=reduce] #splash b,:root[data-motion=reduce] #splash span{opacity:1}
+button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+@media(min-width:900px){
+ .app{max-width:1120px;padding-left:96px}
+ nav{left:12px;right:auto;top:96px;bottom:auto;width:76px;flex-direction:column;gap:6px}
+ main{padding-bottom:40px}
+ .view.on{display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px;align-content:start}
+ .view.on>*{grid-column:span 1}.view.on>.hero,.view.on>.wide,.view.on>h2{grid-column:1/-1}
+ .hero{max-width:520px;margin-left:auto;margin-right:auto;width:100%}
+ #toast{bottom:30px}
+}
+
+/* ===== v2: glass, live monitor, sliding UI, control centre, floating apps ===== */
+.glow::after{content:"";position:absolute;inset:0;background:radial-gradient(28% 18% at 8% 42%,rgba(45,125,255,.22),transparent 70%),radial-gradient(30% 20% at 92% 62%,rgba(140,110,255,.16),transparent 70%)}
+.card,.tile,.hero,.tool,.rec,.hud,nav,.cc,.fwin{backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%)}
+.card,.tile,.hero,.hud,.tool{background-image:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 45%)}
+:root[data-mode=saver] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hud{display:grid;grid-template-columns:62px 70px 1fr 1fr;gap:10px;align-items:center;flex:none;margin:0 16px 6px;padding:9px 14px;border-radius:18px;background-color:var(--card);border:1px solid var(--stroke);text-align:left}
+.hud b{display:block;font-size:16px;line-height:1.15}.hud small{display:block;font-size:10.5px;color:var(--mute);white-space:nowrap}
+.hud .bar{margin-top:6px;height:5px}
+nav .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:20px;background:var(--card2);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transform:translateX(calc(var(--i,0)*100%));transition:transform .42s cubic-bezier(.3,1.25,.5,1)}
+nav button{position:relative}nav button.on{background:transparent}
+.view.inR{animation:inR .34s ease-out}.view.inL{animation:inL .34s ease-out}
+@keyframes inR{from{transform:translateX(44px);opacity:.2}}@keyframes inL{from{transform:translateX(-44px);opacity:.2}}
+.fab{position:absolute;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:19px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 78%,transparent);border:1px solid rgba(255,255,255,.3);color:#fff;box-shadow:var(--shadow);z-index:6}
+.ccwrap{position:fixed;inset:0;z-index:35;visibility:hidden;transition:visibility .35s}.ccwrap.on{visibility:visible}
+.ccscrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s}.ccwrap.on .ccscrim{opacity:1}
+.cc{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:88%;overflow-y:auto;padding:12px 18px calc(22px + env(safe-area-inset-bottom));border-radius:34px 34px 0 0;background:color-mix(in srgb,var(--bg2) 78%,transparent);border:1px solid var(--stroke);transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.9,.2,1)}
+.ccwrap.on .cc{transform:none}
+.grab{width:42px;height:5px;border-radius:9px;background:var(--mute);opacity:.5;margin:0 auto 14px}
+.mseg{position:relative;gap:0;margin:8px 0}
+.mseg i{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:11px;background:var(--card2);box-shadow:0 2px 8px rgba(0,0,0,.25);transform:translateX(calc(var(--m)*100%));transition:transform .35s cubic-bezier(.3,1.2,.5,1)}
+.mseg button{position:relative}.segc.mseg button.on{background:transparent;box-shadow:none}
+.appsg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.appsg button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 4px;border-radius:20px;background:var(--card);border:1px solid var(--stroke);font-size:12px}
+.appsg svg{color:var(--blue2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.fchip{min-width:52px;height:40px;padding:0 14px;border-radius:13px;background:var(--card2);border:1px solid var(--stroke);font-weight:600;font-size:13px}
+.fchip.on{background:var(--blue);color:#fff}.fchip:disabled{opacity:.35}
+input[type=range]{width:100%;accent-color:var(--blue);height:34px}
+.fwin{position:fixed;z-index:30;width:250px;border-radius:24px;background:color-mix(in srgb,var(--bg2) 76%,transparent);border:1px solid var(--stroke);box-shadow:var(--shadow);overflow:hidden}
+.fhead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;cursor:move;touch-action:none;border-bottom:1px solid var(--stroke);font-size:13px}
+.fbody{padding:12px}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.calc button{height:40px;border-radius:12px;background:var(--card2);font-weight:600}
+.cdisp{font-size:24px;text-align:right;padding:4px 6px 10px;min-height:42px;word-break:break-all}
+.fbody textarea{width:100%;height:150px;resize:none;background:var(--card);border:1px solid var(--stroke);border-radius:14px;color:var(--ink);font:inherit;font-size:14px;padding:10px}
+#dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:90}
+@media(min-width:900px){nav{gap:0}nav .ind{width:auto;right:6px;bottom:auto;height:calc((100% - 12px)/5);transform:translateY(calc(var(--i,0)*100%))}.fab{bottom:24px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fxg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop offset="0" stop-color="#8dbcff"/><stop offset=".5" stop-color="#2d7dff"/><stop offset="1" stop-color="#d5dae2"/></linearGradient><linearGradient id="fxr" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="210" y2="210"><stop offset="0" stop-color="#8dbcff"/><stop offset=".55" stop-color="#2d7dff"/><stop offset="1" stop-color="#d5dae2"/></linearGradient></defs></svg>
+<div class="glow"></div>
+<div class="app">
+ <header>
+  <div class="mark" id="markLogo"></div>
+  <div class="brand"><b>NexusWard</b><span>Beyond Performance.</span></div>
+  <button class="ibtn" data-act="flip" aria-label="Switch dark or light mode" id="themeBtn"></button>
+ </header>
+ <button class="hud" data-act="page" data-arg="game" aria-label="Live monitor. Open Game Hub">
+  <div><b id="hFps">-</b><small>Screen FPS</small></div><div><b id="hRam">-</b><small id="hRamL">App RAM</small></div>
+  <div><small>App CPU <span id="hCpuT">-</span></small><div class="bar"><i id="hCpu" style="width:0"></i></div></div>
+  <div><small>GPU n/a</small><div class="bar"></div></div>
+ </button>
+ <main id="main">
+  <section class="view on" id="v-home"></section>
+  <section class="view" id="v-clean"></section>
+  <section class="view" id="v-batt"></section>
+  <section class="view" id="v-perf"></section>
+  <section class="view" id="v-set"></section>
+ </main>
+ <button class="fab" data-act="cc" aria-label="Open Control Centre"></button>
+ <nav id="nav"></nav>
+ <div class="page" id="page"><div class="phead"><button class="ibtn" data-act="back" aria-label="Back" id="backBtn"></button><h1 id="ptitle"></h1></div><div class="pbody" id="pbody"></div></div>
+ <div id="sheet"><div id="scrim" data-act="scrim"></div><div class="sheetbody" id="sheetBody"></div></div>
+ <div id="toast" role="status"></div>
+</div>
+<input type="file" id="filePick" multiple hidden>
+<div class="ccwrap" id="ccw"><div class="ccscrim" data-act="ccx"></div><div class="cc" id="ccBody"></div></div>
+<div id="dim"></div>
+<div id="splash"><svg class="lg" width="112" height="112" viewBox="0 0 64 64" fill="none" stroke="url(#fxg)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 54V10"/><path pathLength="1" d="M12 10l40 44"/><path pathLength="1" d="M52 54V10"/></svg><b>NexusWard</b><span>BEYOND PERFORMANCE.</span><small style="font-size:11px;letter-spacing:.12em;color:#8d96a5;opacity:0;animation:fade .6s 1.4s forwards">Designed and developed by Fuzail</small></div>
+
+<script>
+'use strict';
+/* ============ helpers ============ */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const fmtB=n=>{if(n==null||isNaN(n))return'n/a';const u=['B','KB','MB','GB','TB'];let i=0;while(n>=1024&&i<4){n/=1024;i++}return(i===0||n>=100?Math.round(n):n.toFixed(1))+' '+u[i]};
+const ago=t=>{const s=(Date.now()-t)/1e3;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'};
+const dur=s=>{s=Math.round(s/60);return s>=60?Math.floor(s/60)+' h '+(s%60)+' min':s+' min'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IC={
+home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+clean:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+batt:'<rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.5v3M11 9.5l-2 3h4l-2 3"/>',
+perf:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.2"/>',
+set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+apps:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+net:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>',
+info:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',
+game:'<path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15.5 13h-7l-1.1 1.8A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 10.5v2M6 11.5h2"/><circle cx="16" cy="11" r=".7"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>',
+moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+chev:'<path d="M9 5l7 7-7 7"/>',
+temp:'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>',
+mem:'<rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 7V4M12 7V4M16 7V4M8 20v-3M12 20v-3M16 20v-3"/>',
+store:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'
+};
+const ico=(n,s=22,fill)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const logo=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" stroke="url(#fxg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-label="NexusWard logo"><path d="M12 54V10l40 44V10"/></svg>`;
+function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),ms)}
+function intent(a){location.href='intent:#Intent;action='+a+';end';setTimeout(()=>{if(!document.hidden)toast('Could not open that screen automatically. Open it from Android Settings.')},1000)}
+
+/* ============ state ============ */
+const S={bat:null,est:null,heap:[],fpsH:[],smooth:null,lat:null,hz:null,pressure:null,fresh:null,dev:null,recs:[],installEv:null,lock:false,cancel:null};
+const G={on:false,o:{wake:true,full:true,land:false},wl:null};
+let tab='home',page=null;
+
+/* ============ data sources (all real) ============ */
+async function initBattery(){
+ if(!navigator.getBattery)return;
+ try{const b=await navigator.getBattery();S.bat=b;
+  ['levelchange','chargingchange'].forEach(e=>b.addEventListener(e,()=>{sampleBattery();refresh()}));
+  ['chargingtimechange','dischargingtimechange'].forEach(e=>b.addEventListener(e,()=>refresh()));
+  sampleBattery();refresh();}catch{}
+}
+function sampleBattery(){
+ const b=S.bat;if(!b||!store.get('fx_sample',true))return;
+ const h=store.get('fx_batt',[]),last=h[h.length-1],now=Date.now(),l=Math.round(b.level*100),c=b.charging?1:0;
+ if(!last||last.l!==l||last.c!==c||now-last.t>5*60e3){h.push({t:now,l,c});store.set('fx_batt',h.slice(-700))}
+}
+function drainRate(){
+ const h=store.get('fx_batt',[]);if(h.length<2||S.bat?.charging)return null;
+ let i=h.length-1;while(i>0&&!h[i-1].c)i--;
+ const a=h[i],z=h[h.length-1],hrs=(z.t-a.t)/36e5;
+ if(hrs<0.33||a.l-z.l<=0)return null;return(a.l-z.l)/hrs;
+}
+async function readStorage(){if(navigator.storage?.estimate){try{S.est=await navigator.storage.estimate()}catch{}}}
+async function initPressure(){
+ if(!('PressureObserver' in window))return;
+ try{const o=new PressureObserver(r=>{S.pressure=r[r.length-1].state;refresh()});await o.observe('cpu',{sampleInterval:2000})}catch{}
+}
+const net=()=>navigator.connection||{};
+const lsBytes=()=>{let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('fx_'))n+=(k.length+localStorage.getItem(k).length)*2}}catch{}return n};
+
+/* frame-rate monitor, shared by several users, runs only while needed */
+let fr=[],frOn=false,lastT=0,raf=0;const fpsUsers=new Set();
+function fpsAcquire(k){fpsUsers.add(k);if(frOn)return;frOn=true;lastT=0;fr=[];raf=requestAnimationFrame(function L(t){if(!frOn)return;if(lastT)fr.push(t-lastT);if(fr.length>300)fr.shift();lastT=t;raf=requestAnimationFrame(L)})}
+function fpsRelease(k){fpsUsers.delete(k);if(!fpsUsers.size){frOn=false;cancelAnimationFrame(raf)}}
+function fstat(n=120){const a=fr.slice(-n);if(a.length<20)return null;const s=[...a].sort((x,y)=>x-y),med=s[s.length>>1],avg=a.reduce((p,c)=>p+c,0)/a.length;
+ return{fps:1000/avg,hz:1000/med,jank:a.filter(x=>x>Math.max(med*1.5,20)).length/a.length*100,low:1000/s[Math.floor((s.length-1)*.95)]}}
+
+/* network */
+const CF='https://speed.cloudflare.com';
+async function pings(n=5){const r=[];for(let i=0;i<n;i++){const t=performance.now();try{await fetch(CF+'/__down?bytes=0&r='+Math.random(),{cache:'no-store'});r.push(performance.now()-t)}catch{break}}return r.slice(1)}
+const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
+async function dl(bytes,cb){const t=performance.now();const res=await fetch(CF+'/__down?bytes='+bytes+'&r='+Math.random(),{cache:'no-store'});const rd=res.body.getReader();let got=0;for(;;){const{done,value}=await rd.read();if(done)break;got+=value.length;cb&&cb(got*8/((performance.now()-t)/1e3)/1e6)}return got*8/((performance.now()-t)/1e3)/1e6}
+async function ul(bytes){const t=performance.now();await fetch(CF+'/__up',{method:'POST',body:new Blob([new Uint8Array(bytes)]),cache:'no-store'});return bytes*8/((performance.now()-t)/1e3)/1e6}
+
+/* CPU benchmark in Web Workers */
+function bench(){
+ const code='onmessage=()=>{const t=performance.now();let n=0,x=1;while(performance.now()-t<600){for(let i=0;i<20000;i++){x=(Math.imul(x,1664525)+1013904223)>>>0}n+=20000}postMessage(n/(performance.now()-t)/1000)}';
+ const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+ const run=k=>Promise.all(Array.from({length:k},()=>new Promise((res,rej)=>{const w=new Worker(url);w.onmessage=e=>{res(e.data);w.terminate()};w.onerror=rej;w.postMessage(0)}))).then(a=>a.reduce((p,c)=>p+c,0));
+ return(async()=>{try{const cores=navigator.hardwareConcurrency||1;const one=await run(1);const all=cores>1?await run(cores):one;return{one,all,cores}}finally{URL.revokeObjectURL(url)}})();
+}
+
+/* ============ scoring + recommendations (from measured values only) ============ */
+function score(){
+ const P=[];const b=S.bat,h=performance.memory;
+ if(b){const l=b.level*100;P.push({k:'Power',v:Math.min(100,l*1.4+(b.charging?10:0)),d:Math.round(l)+'%'+(b.charging?', charging':'')})}
+ if(h&&h.jsHeapSizeLimit){const u=h.usedJSHeapSize/h.jsHeapSizeLimit;P.push({k:'Memory',v:clamp(100-(u-.25)/.65*100,0,100),d:fmtB(h.usedJSHeapSize)+' of '+fmtB(h.jsHeapSizeLimit)+' heap'})}
+ if(S.smooth)P.push({k:'Smoothness',v:clamp(100-S.smooth.jank*4,0,100),d:S.smooth.fps.toFixed(0)+' fps, '+S.smooth.jank.toFixed(1)+'% dropped frames'});
+ if(S.lat!=null)P.push({k:'Network',v:clamp(100-(S.lat-40)/260*80,20,100),d:Math.round(S.lat)+' ms latency'});
+ if(S.pressure)P.push({k:'Thermal load',v:{nominal:100,fair:75,serious:40,critical:10}[S.pressure]??70,d:'CPU pressure: '+S.pressure});
+ return{v:P.length?Math.round(P.reduce((a,p)=>a+p.v,0)/P.length):null,parts:P};
+}
+const verdict=v=>v==null?'No data':v>=85?'Excellent':v>=70?'Good':v>=50?'Fair':'Needs attention';
+function recs(){
+ const R=[],b=S.bat;
+ if(b){const l=Math.round(b.level*100);
+  if(!b.charging&&l<=20)R.push({lv:'bad',t:'Battery at '+l+'%',b:'Turn on battery saver to stretch what is left.',a:'Open battery saver',f:()=>intent('android.settings.BATTERY_SAVER_SETTINGS')});
+  else if(b.charging&&l>=95)R.push({lv:'warn',t:'Battery is full',b:'Unplug soon. Sitting at 100% while plugged in adds long-term wear.'});
+  const dr=drainRate();if(dr&&dr>=10)R.push({lv:'warn',t:'Draining '+dr.toFixed(0)+'% per hour',b:'That is fast. See which apps use the most power.',a:'Open battery usage',f:()=>intent('android.intent.action.POWER_USAGE_SUMMARY')});
+ }
+ const e=S.est;
+ if(e&&e.quota&&e.usage/e.quota>.8)R.push({lv:'warn',t:'App storage is nearly full',b:'NexusWard is close to its storage limit. Clear its data in Cleaner.',a:'Go to Cleaner',f:()=>{closePage();go('clean')}});
+ if(S.lat!=null&&S.lat>150)R.push({lv:'warn',t:'High network latency ('+Math.round(S.lat)+' ms)',b:'Move closer to your router or switch networks. Games and calls will feel laggy.',a:'Open Wi-Fi settings',f:()=>intent('android.settings.WIFI_SETTINGS')});
+ if(net().saveData)R.push({lv:'warn',t:'Data Saver is on in your browser',b:'Pages and images may load at reduced quality.'});
+ if(S.smooth&&S.smooth.jank>10)R.push({lv:'warn',t:S.smooth.jank.toFixed(0)+'% of frames were dropped',b:'The screen stuttered during the scan. Restart the phone or free up memory by closing apps you are not using.'});
+ const h=performance.memory;if(h&&h.usedJSHeapSize/h.jsHeapSizeLimit>.7)R.push({lv:'warn',t:'Browser memory is high',b:'Close extra tabs in Chrome to free memory.'});
+ if(navigator.deviceMemory&&navigator.deviceMemory<=3)R.push({lv:'warn',t:'Low-memory device ('+navigator.deviceMemory+' GB class)',b:'Keep few apps open at once and prefer Lite versions of heavy apps.'});
+ if(S.pressure==='serious'||S.pressure==='critical')R.push({lv:'bad',t:'Device is under heavy load',b:'Stop charging or gaming for a few minutes and remove the case so it can cool.'});
+ if(!R.length)R.push({lv:'good',t:'Nothing needs attention',b:'Live readings look healthy. Run Optimize Now for a full scan.'});
+ const o={bad:0,warn:1,good:2};R.sort((a,b)=>o[a.lv]-o[b.lv]);S.recs=R;return R;
+}
+const recCard=(r,i)=>`<div class="rec"><span class="dot ${r.lv}"></span><div><b>${esc(r.t)}</b><p>${esc(r.b)}</p>${r.a?`<button class="lnk" data-act="rec" data-arg="${i}">${esc(r.a)}</button>`:''}</div></div>`;
+
+/* ============ charts (interactive, canvas) ============ */
+function chart(id,pts,o={}){
+ const cv=document.getElementById(id);if(!cv||!pts.length)return;cv._p=pts;cv._o=o;
+ const r=cv.getBoundingClientRect();if(!r.width)return;
+ const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);
+ const W=r.width,H=r.height,pd=10,css=getComputedStyle(document.documentElement),blue=css.getPropertyValue('--blue').trim(),line=css.getPropertyValue('--stroke').trim();
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),lo=o.min??0,hi=o.max??(Math.max(...ys)*1.2||1);
+ const X=x=>x1===x0?W/2:pd+(W-2*pd)*(x-x0)/(x1-x0),Y=y=>H-pd-(H-2*pd)*(y-lo)/((hi-lo)||1);
+ c.strokeStyle=line;c.lineWidth=1;for(let i=0;i<4;i++){const y=pd+(H-2*pd)*i/3;c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,blue+'66');g.addColorStop(1,blue+'00');
+ c.beginPath();pts.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));
+ const lx=X(pts[pts.length-1][0]),fx=X(pts[0][0]);
+ c.save();c.lineTo(lx,H);c.lineTo(fx,H);c.closePath();c.fillStyle=g;c.fill();c.restore();
+ c.lineWidth=2.4;c.lineJoin='round';c.strokeStyle=blue;c.stroke();
+ if(pts.length===1){c.fillStyle=blue;c.beginPath();c.arc(X(pts[0][0]),Y(pts[0][1]),4,0,7);c.fill()}
+ if(cv._h!=null&&pts[cv._h]){const p=pts[cv._h];c.strokeStyle=css.getPropertyValue('--silver').trim();c.setLineDash([4,4]);c.beginPath();c.moveTo(X(p[0]),0);c.lineTo(X(p[0]),H);c.stroke();c.setLineDash([]);c.fillStyle=blue;c.beginPath();c.arc(X(p[0]),Y(p[1]),5,0,7);c.fill()}
+}
+document.addEventListener('pointermove',e=>{
+ const cv=e.target.closest&&e.target.closest('canvas.chart');if(!cv||!cv._p)return;
+ const r=cv.getBoundingClientRect(),p=cv._p,xs=p.map(q=>q[0]),x0=Math.min(...xs),x1=Math.max(...xs),fx=x0+(e.clientX-r.left-10)/(r.width-20)*(x1-x0);
+ let best=0;p.forEach((q,i)=>{if(Math.abs(q[0]-fx)<Math.abs(p[best][0]-fx))best=i});cv._h=best;chart(cv.id,p,cv._o);
+ const ro=cv.dataset.ro&&document.getElementById(cv.dataset.ro);if(ro)ro.textContent=cv._o.label(p[best]);
+});
+
+/* ============ sheet / dialogs ============ */
+function sheet(html,lock){$('#sheetBody').innerHTML=html;$('#sheet').classList.add('on');S.lock=!!lock}
+function closeSheet(force){if(S.lock&&!force)return;S.lock=false;$('#sheet').classList.remove('on');const c=S.cancel;S.cancel=null;c&&c()}
+function confirmDlg(title,body,ok='Confirm',danger){return new Promise(res=>{
+ sheet(`<h3>${esc(title)}</h3><p class="mute">${body}</p><div class="btns"><button class="btn ghost" data-act="no">Cancel</button><button class="btn ${danger?'danger':''}" data-act="yes">${esc(ok)}</button></div>`);
+ S.cancel=()=>res(false);S.yes=()=>{S.cancel=null;closeSheet(true);res(true)};
+})}
+
+/* ============ views ============ */
+const tile=(i,t,v,s,act,arg,pct)=>`<button class="tile" data-act="${act}" data-arg="${arg}"><span class="ti">${ico(i)}</span><div class="tv">${v}</div><div class="tt">${t}</div>${pct!=null?`<div class="bar"><i style="width:${clamp(pct,0,100)}%"></i></div>`:''}<div class="ts">${s}</div></button>`;
+const kv=r=>`<div class="kv">${r.map(x=>`<div><span>${esc(x[0])}</span><span>${x[1]}</span></div>`).join('')}</div>`;
+
+function rHome(anim){
+ const sc=score(),C=2*Math.PI*92,off=sc.v==null?C:C*(1-sc.v/100),b=S.bat,e=S.est,h=performance.memory,dm=navigator.deviceMemory;
+ const l=b?Math.round(b.level*100):null;
+ const R=recs();
+ $('#v-home').innerHTML=`
+ <section class="hero"><div class="ringwrap"><svg class="ring" viewBox="0 0 220 220" aria-hidden="true"><circle class="ticks" cx="110" cy="110" r="106"/><circle class="track" cx="110" cy="110" r="92"/><circle class="arc" style="stroke:url(#fxr);stroke-dasharray:${C};stroke-dashoffset:${anim?C:off}" cx="110" cy="110" r="92"/></svg><div class="ringc"><div class="score">${sc.v==null?'-':sc.v}</div><div class="stat">${verdict(sc.v)}</div></div></div>
+ <p class="mute small" style="margin-top:6px">${S.fresh?'Full scan '+ago(S.fresh):'Quick estimate from live readings. Run a scan for the full picture.'}</p>
+ <button class="cta" data-act="optimize">${ico('bolt',20,true)}OPTIMIZE NOW</button></section>
+ <div class="tiles wide">
+  ${tile('batt','Battery',l==null?'n/a':l+'%',b?(b.charging?'Charging':'On battery'):'Not exposed by this browser','tab','batt',l)}
+  ${tile('store','App storage',e?fmtB(e.usage):'n/a',e?'used of '+fmtB(e.quota)+' limit. Device storage lives in Android Settings.':'Not exposed by this browser','tab','clean',e&&e.quota?e.usage/e.quota*100:null)}
+  ${tile('mem','Memory',dm?'~'+dm+' GB':'n/a',h?'JS heap in use: '+fmtB(h.usedJSHeapSize):'Live usage is not exposed to web apps','tab','perf',h?h.usedJSHeapSize/h.jsHeapSizeLimit*100:null)}
+  ${tile('temp','Temperature',S.pressure?S.pressure[0].toUpperCase()+S.pressure.slice(1):'n/a',S.pressure?'CPU thermal pressure':'Sensor not exposed to web apps','tab','perf')}
+ </div>
+ <h2 class="wide">Smart recommendations</h2>
+ <div class="wide">${R.slice(0,3).map((r,i)=>recCard(r,i)).join('')}<button class="lnk" data-act="page" data-arg="recs">See all</button></div>
+ <h2 class="wide">Tools</h2>
+ <div class="tools wide">${[['apps','App manager','apps'],['net','Internet assistant','net'],['info','Device information','dev'],['game','Game Hub','game'],['shield','Privacy & security','priv'],['bulb','Recommendations','recs'],['mic','Voice changer','voice']].map(t=>`<button class="tool" data-act="page" data-arg="${t[2]}">${ico(t[0])}${t[1]}</button>`).join('')}</div>`;
+ if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=$('#v-home .arc');if(a)a.style.strokeDashoffset=off}));
+}
+
+function rClean(){
+ const e=S.est,d=e?.usageDetails||{},u=e?.usage||0,ca=d.caches||0,idb=d.indexedDB||0,sw=d.serviceWorkerRegistrations||0,oth=Math.max(0,u-ca-idb-sw),ls=lsBytes();
+ const pc=v=>u?v/u*100:0;
+ $('#v-clean').innerHTML=`
+ <div class="card wide"><h3>NexusWard storage</h3><p class="mute small">Exactly what this app holds on your phone. Nothing here is personal data from other apps.</p>
+  <div class="seg"><i style="width:${pc(ca)}%;background:var(--blue)"></i><i style="width:${pc(idb)}%;background:var(--blue2)"></i><i style="width:${pc(sw+oth)}%;background:var(--silver)"></i></div>
+  ${kv([['Cached files',fmtB(ca)],['Databases',fmtB(idb)],['Saved history and settings',fmtB(ls)],['Everything else',fmtB(sw+oth)],['Total used',fmtB(u)],['App storage limit',fmtB(e?.quota)]])}</div>
+ <div class="card"><h3>Clean temporary data</h3><p class="mute small">Removes cached files only. Your history and settings stay. You confirm first and the freed space is measured, not estimated.</p><button class="btn block" data-act="cleanCache">Clean cached files</button></div>
+ <div class="card"><h3>Saved results</h3><p class="mute small">Battery history, scan results and speed tests are stored on this device only.</p><div class="btns"><button class="btn ghost" data-act="clearHist">Clear battery history</button><button class="btn ghost" data-act="clearRes">Clear results</button></div></div>
+ <div class="card"><h3>Find large and duplicate files</h3><p class="mute small">Pick files or a folder's contents. NexusWard reads names and sizes only, ranks them, and flags same-name, same-size copies. It never deletes your files; you remove them in your Files app.</p><button class="btn block" data-act="pickFiles">Choose files to analyze</button><div id="fa-out"></div></div>
+ <div class="card"><h3>Free device storage</h3><p class="mute small">Web apps cannot see or delete other apps' files. Android's own tools can, safely.</p>
+  <div class="list"><button data-act="intent" data-arg="android.settings.INTERNAL_STORAGE_SETTINGS">Storage overview ${ico('chev',18)}</button><button data-act="intent" data-arg="android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS">Apps, sorted by size in Android ${ico('chev',18)}</button><button data-act="intent" data-arg="android.intent.action.VIEW_DOWNLOADS">Open Downloads ${ico('chev',18)}</button></div></div>
+ <div class="card"><h3>Erase all NexusWard data</h3><p class="mute small">Deletes every setting, history and cache this app stores. Asks you to confirm.</p><button class="btn danger block" data-act="eraseAll">Erase app data</button></div>`;
+}
+
+function rBatt(){
+ const b=S.bat,sh=`<div class="card"><h3>Power shortcuts</h3><div class="list"><button data-act="intent" data-arg="android.settings.BATTERY_SAVER_SETTINGS">Battery saver ${ico('chev',18)}</button><button data-act="intent" data-arg="android.intent.action.POWER_USAGE_SUMMARY">Battery usage by app ${ico('chev',18)}</button><button data-act="intent" data-arg="android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS">Battery optimization ${ico('chev',18)}</button><button data-act="intent" data-arg="android.settings.DISPLAY_SETTINGS">Screen timeout and brightness ${ico('chev',18)}</button></div></div>`;
+ if(!b){$('#v-batt').innerHTML=`<div class="card"><h3>Battery data is not available here</h3><p class="mute">This browser does not expose the Battery Status API. Open NexusWard in Chrome on Android for live readings.</p></div>`+sh;return}
+ const l=Math.round(b.level*100),col=l<=20&&!b.charging?'var(--bad)':l<=40&&!b.charging?'var(--warn)':'var(--good)',dr=drainRate(),h=store.get('fx_batt',[]);
+ const t=b.charging?(l>=100?'Fully charged':isFinite(b.chargingTime)?'Full in '+dur(b.chargingTime):'Calculating'):(isFinite(b.dischargingTime)?'About '+dur(b.dischargingTime)+' left':'Estimate not available yet');
+ $('#v-batt').innerHTML=`
+ <div class="card wide"><div class="row between"><div><div class="big">${l}%</div><div class="mute small" style="margin-top:6px">${t}</div></div><span class="chip ${b.charging?'good':''}">${b.charging?'Charging':'On battery'}</span></div>
+  <svg viewBox="0 0 220 40" style="width:100%;margin-top:14px" aria-hidden="true"><rect x="1" y="4" width="208" height="32" rx="10" fill="none" stroke="var(--stroke)" stroke-width="2"/><rect x="212" y="14" width="6" height="12" rx="3" fill="var(--stroke)"/><rect x="5" y="8" width="${Math.max(0,2*l)}" height="24" rx="7" fill="${col}"/></svg></div>
+ <div class="card wide"><h3>Charge history</h3><p class="mute small">Recorded while NexusWard is open: on every change and at least every 5 minutes. Touch the chart to inspect.</p>
+  ${h.length>1?`<canvas class="chart" id="c-batt" data-ro="ro-batt"></canvas><div class="mute small" id="ro-batt" style="margin-top:6px">${h.length} readings</div>`:`<p class="mute small" style="margin-top:10px">Collecting readings. Check back after the level changes.</p>`}</div>
+ <div class="card">${kv([['Drain rate',dr?dr.toFixed(1)+'% per hour':'Needs about 20 min on battery'],['Readings saved',String(h.length)],['Battery health','Not exposed to web apps']])}<p class="mute small" style="margin-top:8px">Cycle count and health are available in Android Settings on some phones (Battery, or About phone).</p></div>${sh}`;
+ if(h.length>1){const cut=Date.now()-72*36e5,hh=h.filter(x=>x.t>cut);chart('c-batt',hh.map(x=>[x.t,x.l]),{min:0,max:100,label:p=>new Date(p[0]).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'  '+p[1]+'%'})}
+}
+
+function rPerf(){
+ const dm=navigator.deviceMemory,h=performance.memory,ps=S.pressure;
+ $('#v-perf').innerHTML=`
+ <div class="card"><div class="row between"><div><div class="big" id="pf-fps">-</div><div class="mute small" style="margin-top:6px">frames per second</div></div><div><div class="val" id="pf-hz">-</div><div class="mute small" style="text-align:right">display refresh</div></div></div><canvas class="chart" id="c-fps" data-ro="ro-fps"></canvas><div class="mute small" id="ro-fps" style="margin-top:6px">Live render loop. Touch the chart to inspect.</div></div>
+ <div class="card"><h3>Memory</h3>${h?`<div class="row between"><div class="big" id="pf-heap">-</div><div class="mute small" style="text-align:right">JS heap in use<br>of ${fmtB(h.jsHeapSizeLimit)}</div></div><canvas class="chart" id="c-heap" data-ro="ro-heap"></canvas><div class="mute small" id="ro-heap" style="margin-top:6px">&nbsp;</div>`:`<p class="mute small">This browser does not expose memory usage.</p>`}
+  ${kv([['Installed RAM class',dm?'about '+dm+' GB (browser rounds this)':'Not exposed'],['Total RAM in use','Not exposed to web apps']])}</div>
+ <div class="card"><h3>Processor</h3>${kv([['Logical cores',navigator.hardwareConcurrency||'n/a'],['Thermal pressure',ps?ps[0].toUpperCase()+ps.slice(1):'Not supported on this device']])}
+  <button class="btn block" data-act="bench" id="benchBtn">Run CPU test (about 2 s)</button><div id="bench-out" class="mute small" style="margin-top:10px">${S.bench?benchTxt(S.bench):''}</div></div>
+ <div class="card"><h3>What this tab can and cannot do</h3><p class="mute small">Android does not let apps see other apps' memory or close them, so NexusWard never claims to boost RAM. Everything above is measured on this device right now.</p></div>`;
+ perfTick();
+}
+const benchTxt=b=>`Single core: <b>${b.one.toFixed(1)}</b> Mops/s. All ${b.cores} cores: <b>${b.all.toFixed(1)}</b> Mops/s (${(b.all/b.one).toFixed(1)}x scaling). Higher is faster; compare against your own earlier runs.`;
+function perfTick(){
+ if(tab!=='perf')return;
+ const s=fstat(60),h=performance.memory;
+ if(s){S.fpsH.push(s.fps);if(S.fpsH.length>90)S.fpsH.shift();S.hz=Math.round(s.hz);$('#pf-fps').textContent=s.fps.toFixed(0);$('#pf-hz').textContent='~'+S.hz+' Hz'}
+ if(h){S.heap.push(h.usedJSHeapSize/1048576);if(S.heap.length>90)S.heap.shift();const e=$('#pf-heap');if(e)e.textContent=fmtB(h.usedJSHeapSize)}
+ if(S.fpsH.length)chart('c-fps',S.fpsH.map((v,i)=>[i,v]),{min:0,max:Math.max(65,...S.fpsH)*1.05,label:p=>p[1].toFixed(0)+' fps'});
+ if(S.heap.length)chart('c-heap',S.heap.map((v,i)=>[i,v]),{min:0,label:p=>p[1].toFixed(1)+' MB'});
+}
+function perfEnter(){fpsAcquire('perf');clearInterval(S.pt);S.pt=setInterval(perfTick,1000)}
+function perfLeave(){clearInterval(S.pt);fpsRelease('perf')}
+
+function rSet(){
+ const th=store.get('fx_theme','dark'),mo=store.get('fx_motion',matchMedia('(prefers-reduced-motion: reduce)').matches?'reduce':'full');
+ $('#v-set').innerHTML=`
+ <div class="card"><h3>Appearance</h3><div class="segc" style="margin-top:8px">${[['dark','Dark'],['light','Light'],['auto','System']].map(x=>`<button class="${th===x[0]?'on':''}" data-act="theme" data-arg="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+ <div class="card"><div class="row between"><div><h3>Reduce motion</h3><p class="mute small">Turns off animations and transitions.</p></div><button class="switch ${mo==='reduce'?'on':''}" role="switch" aria-checked="${mo==='reduce'}" data-act="tog" data-arg="motion" aria-label="Reduce motion"></button></div></div>
+ <div class="card"><div class="row between"><div><h3>Save battery history</h3><p class="mute small">Stores battery readings on this device while the app is open.</p></div><button class="switch ${store.get('fx_sample',true)?'on':''}" role="switch" aria-checked="${store.get('fx_sample',true)}" data-act="tog" data-arg="sample" aria-label="Save battery history"></button></div></div>
+ <div class="card"><h3>Device report</h3><p class="mute small">Export live readings as a file or copy them. Nothing is uploaded.</p><div class="btns"><button class="btn ghost" data-act="copyRep">Copy</button><button class="btn" data-act="saveRep">Save file</button></div></div>
+ <div class="card"><h3>Install</h3>${S.installEv?`<p class="mute small">Add NexusWard to your home screen for a full-screen experience.</p><button class="btn block" data-act="install">Install app</button>`:`<p class="mute small">${matchMedia('(display-mode: standalone)').matches?'NexusWard is installed.':'In Chrome, open the menu and choose Add to Home screen. This works when the file is served over https.'}</p>`}</div>
+ <div class="card"><h3>Permissions and data</h3><p class="mute small">NexusWard asks for the microphone only when you record in Voice changer. It contacts the internet only when you run a speed test (Cloudflare) and stores data only on this device. Game mode can optionally keep the screen awake.</p></div>
+ <div class="card" style="text-align:center">${logo(56)}<h3 style="margin-top:10px;letter-spacing:.08em">NexusWard</h3><p class="mute small">Beyond Performance.<br>Your Device. Your Power. Your Control.</p><p style="margin-top:12px;font-size:14px;font-weight:600">Designed and developed by Fuzail</p><p class="mute small" style="margin-top:4px">&copy; Fuzail. All rights reserved. Version 1.0</p></div>`;
+}
+
+/* ============ overlay pages ============ */
+const PAGES={apps:['App manager',pApps],net:['Internet assistant',pNet],dev:['Device information',pDev],game:['Gaming mode',pGame],priv:['Privacy & security',pPriv],recs:['Smart recommendations',pRecs]};
+function openPage(k){page=k;$('#ptitle').textContent=PAGES[k][0];$('#pbody').innerHTML='';$('#page').classList.add('on');PAGES[k][1]();$('#pbody').scrollTop=0;try{history.pushState({p:k},'')}catch{}}
+function closePage(fromPop){if(!page)return;if(page==='game'&&G.on)gameStop(true);page=null;$('#page').classList.remove('on');if(!fromPop){try{history.back()}catch{}}}
+const lst=(rows)=>`<div class="list">${rows.map(r=>`<button data-act="intent" data-arg="${r[1]}">${r[0]} ${ico('chev',18)}</button>`).join('')}</div>`;
+
+function pApps(){
+ $('#pbody').innerHTML=`<div class="card"><h3>Why there is no app list here</h3><p class="mute small">Android does not let web apps see which apps are installed. Rather than guess, NexusWard takes you straight to the screens where Android shows the real list.</p></div>
+ <div class="card"><h3>Review your apps</h3>${lst([['All apps and storage used','android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS'],['Default apps','android.settings.MANAGE_DEFAULT_APPS_SETTINGS'],['Apps that can install other apps','android.settings.MANAGE_UNKNOWN_APP_SOURCES'],['Battery optimization by app','android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS'],['Battery use by app','android.intent.action.POWER_USAGE_SUMMARY']])}</div>
+ <div class="card"><h3>A quick routine</h3><p class="mute small">1. Open All apps and sort by size. 2. Uninstall what you have not used in months. 3. Clear the cache of big apps, not their data. 4. Check Battery use for apps that drain in the background.</p></div>
+ <div class="card"><h3>This app</h3>${kv([['Permissions requested','Microphone, for Voice changer only'],['Installed to home screen',matchMedia('(display-mode: standalone)').matches?'Yes':'No'],['Data stored',fmtB(S.est?.usage)]])}</div>`;
+}
+function netRows(){const n=net();return kv([['Connection',navigator.onLine?'Online':'Offline'],['Network class',n.effectiveType?n.effectiveType.toUpperCase():'Not exposed'],['Type',n.type||'Not exposed'],['Browser downlink estimate',n.downlink!=null?n.downlink+' Mbps':'n/a'],['Browser round-trip estimate',n.rtt!=null?n.rtt+' ms':'n/a'],['Data Saver',n.saveData?'On':'Off']])}
+function pNet(){
+ const hist=store.get('fx_net',[]),last=hist[hist.length-1];
+ $('#pbody').innerHTML=`<div class="card"><h3>Connection</h3>${netRows()}</div>
+ <div class="card"><h3>Speed test</h3><p class="mute small">Measures latency, download and upload against Cloudflare. Uses about 12 MB of data.</p><button class="btn block" data-act="speed" id="speedBtn">Run speed test</button><div id="speed-out">${last?speedHTML(last):''}</div></div>
+ ${hist.length>1?`<div class="card"><h3>Download history</h3><canvas class="chart" id="c-net" data-ro="ro-net"></canvas><div class="mute small" id="ro-net" style="margin-top:6px">${hist.length} tests</div></div>`:''}
+ <div class="card"><h3>Network settings</h3>${lst([['Wi-Fi','android.settings.WIFI_SETTINGS'],['Data usage','android.settings.DATA_USAGE_SETTINGS'],['Mobile network','android.settings.NETWORK_OPERATOR_SETTINGS']])}</div>`;
+ if(hist.length>1)chart('c-net',hist.map((x,i)=>[i,x.dl||0]),{min:0,label:p=>p[1].toFixed(1)+' Mbps'});
+}
+function speedHTML(r){
+ const v=[];v.push(r.dl>=25?'Fine for 4K video':r.dl>=5?'Fine for HD video':'Fine for browsing and music');
+ if(r.lat!=null)v.push(r.lat<60?'latency suits online games':r.lat<120?'latency is acceptable for games':'latency is high for games and calls');
+ return `<div style="margin-top:12px">${kv([['Latency',r.lat!=null?Math.round(r.lat)+' ms':'n/a'],['Jitter',r.jit!=null?r.jit.toFixed(1)+' ms':'n/a'],['Download',r.dl!=null?r.dl.toFixed(1)+' Mbps':'n/a'],['Upload',r.ul!=null?r.ul.toFixed(1)+' Mbps':'n/a'],['Tested',ago(r.t)]])}<p class="mute small" style="margin-top:8px">${v.join('; ')}.</p></div>`;
+}
+async function runSpeed(){
+ if(!navigator.onLine){toast('You are offline.');return}
+ if(!await confirmDlg('Run speed test?','This downloads and uploads about 12 MB. Avoid it on a limited mobile plan.','Run test'))return;
+ const btn=$('#speedBtn'),out=$('#speed-out');btn.disabled=true;
+ const r={t:Date.now()};
+ try{
+  btn.textContent='Measuring latency';const p=await pings(6);if(!p.length)throw new Error('net');
+  r.lat=med(p);r.jit=p.length>1?p.slice(1).reduce((a,x,i)=>a+Math.abs(x-p[i]),0)/(p.length-1):0;S.lat=r.lat;
+  btn.textContent='Testing download';r.dl=await dl(8e6,m=>{btn.textContent='Download '+m.toFixed(1)+' Mbps'});
+  btn.textContent='Testing upload';try{r.ul=await ul(2e6)}catch{r.ul=null}
+  const h=store.get('fx_net',[]);h.push(r);store.set('fx_net',h.slice(-30));
+ }catch{toast('The test could not reach the server. Check your connection.')}
+ btn.disabled=false;btn.textContent='Run speed test';if(page==='net')pNet();
+}
+
+async function devRows(){
+ if(S.dev)return S.dev;
+ const ua=navigator.userAgent,u=navigator.userAgentData;let he={};
+ try{he=await u.getHighEntropyValues(['model','platformVersion','architecture','bitness','uaFullVersion'])}catch{}
+ let gpu='Not exposed';try{const g=document.createElement('canvas').getContext('webgl'),x=g.getExtension('WEBGL_debug_renderer_info');if(x)gpu=g.getParameter(x.UNMASKED_RENDERER_WEBGL)}catch{}
+ const av=he.platformVersion||(ua.match(/Android ([\d.]+)/)||[])[1]||'Not exposed',dpr=devicePixelRatio||1;
+ const brand=u&&u.brands?u.brands.filter(b=>!/Not.?A.?Brand/i.test(b.brand)).map(b=>b.brand+' '+b.version).pop():null;
+ S.dev=[['Model',he.model||'Not exposed by browser'],['Operating system',/Android/i.test(ua)?'Android '+av:(u?.platform||navigator.platform||'Unknown')],['Architecture',he.architecture?he.architecture+(he.bitness?' ('+he.bitness+'-bit)':''):'Not exposed'],['CPU cores',navigator.hardwareConcurrency||'n/a'],['RAM class',navigator.deviceMemory?'about '+navigator.deviceMemory+' GB':'Not exposed'],['GPU',gpu],['Screen',Math.round(screen.width*dpr)+' x '+Math.round(screen.height*dpr)+' px (density '+dpr.toFixed(2)+')'],['Refresh rate',S.hz?'~'+S.hz+' Hz (measured)':'Run a scan to measure'],['HDR display',matchMedia('(dynamic-range: high)').matches?'Yes':'No'],['Colour depth',screen.colorDepth+' bit'],['Touch points',navigator.maxTouchPoints||0],['Browser',brand||'n/a'],['Language',navigator.language],['Time zone',Intl.DateTimeFormat().resolvedOptions().timeZone]];
+ return S.dev;
+}
+async function pDev(){
+ $('#pbody').innerHTML='<div class="card"><p class="mute">Reading device details...</p></div>';
+ const r=await devRows();if(page!=='dev')return;
+ $('#pbody').innerHTML=`<div class="card">${kv(r)}</div><p class="mute small" style="padding:0 6px">Android reports some details in reduced form to web apps, so model or RAM can appear as a range or be hidden. Nothing here is estimated or invented.</p><div class="btns"><button class="btn ghost" data-act="copyRep">Copy report</button><button class="btn" data-act="saveRep">Save file</button></div>`;
+}
+async function report(){
+ const d=await devRows(),b=S.bat,e=S.est,n=net();
+ return{app:"NexusWard",generated:new Date().toISOString(),device:Object.fromEntries(d),battery:b?{level:Math.round(b.level*100),charging:b.charging}:null,appStorage:e?{used:e.usage,limit:e.quota}:null,network:{online:navigator.onLine,class:n.effectiveType||null,latencyMs:S.lat!=null?Math.round(S.lat):null},thermalPressure:S.pressure||null,lastScore:S.fresh?score().v:null};
+}
+
+/* Gaming */
+function pGame(){
+ const o=G.o,sw=(k,l)=>`<div class="row between" style="padding:8px 0"><span style="font-size:14px">${l}</span><button class="switch ${o[k]?'on':''}" role="switch" aria-checked="${o[k]}" data-act="gopt" data-arg="${k}" aria-label="${l}"></button></div>`;
+ $('#pbody').innerHTML=`
+ <div class="card"><h3>Pre-game check</h3><p class="mute small">Reads battery, heat, frame stability and latency right now. Android does not let any app close other apps, so this reports facts instead of promising a boost.</p><button class="btn block" data-act="pregame" id="pgBtn">Run check</button><div id="pg-out"></div></div>
+ <div class="card"><h3>Graphics stress test</h3><p class="mute small">Draws 10 seconds of heavy animation and reports what your phone sustains.</p><button class="btn block" data-act="stress" id="stBtn">Start 10 s test</button><canvas class="stress" id="stCv" hidden></canvas><div id="st-out"></div></div>
+ <div class="card"><h3>Focus session</h3><p class="mute small">For web games and videos in this browser tab. Prevents the screen from sleeping and hides browser bars.</p>${sw('wake','Keep screen awake')}${sw('full','Full screen')}${sw('land','Lock to landscape')}
+  <button class="btn block" data-act="gtoggle" id="gBtn">${G.on?'End session':'Start session'}</button><div id="g-hud"></div></div>
+ <div class="card"><h3>Before you play in other apps</h3>${lst([['Do not disturb and sound','android.settings.SOUND_SETTINGS'],['Display and refresh rate','android.settings.DISPLAY_SETTINGS'],['Battery saver','android.settings.BATTERY_SAVER_SETTINGS']])}</div>`;
+ if(G.on)gameHud();
+}
+async function preGame(){
+ const btn=$('#pgBtn');btn.disabled=true;btn.textContent='Checking...';
+ fpsAcquire('pg');await sleep(1800);const s=fstat(100);fpsRelease('pg');
+ const p=await pings(4),lat=med(p);if(lat!=null)S.lat=lat;if(s)S.smooth=s;
+ const b=S.bat,rows=[],issues=[];
+ if(b){const l=Math.round(b.level*100),ok=b.charging||l>=30;rows.push(['Battery',l+'%'+(b.charging?' charging':''),ok]);if(!ok)issues.push('Charge your phone first')}
+ if(S.pressure){const ok=!['serious','critical'].includes(S.pressure);rows.push(['Heat',S.pressure,ok]);if(!ok)issues.push('Let the phone cool down')}
+ if(s){const ok=s.jank<8;rows.push(['Frame stability',s.fps.toFixed(0)+' fps, '+s.jank.toFixed(1)+'% dropped',ok]);if(!ok)issues.push('Phone is stuttering; restart or close apps')}
+ if(lat!=null){const ok=lat<100;rows.push(['Latency',Math.round(lat)+' ms',ok]);if(!ok)issues.push('Network latency is high')}
+ $('#pg-out').innerHTML=`<div style="margin-top:12px">${kv(rows.map(r=>[r[0],`<span class="chip ${r[2]?'good':'warn'}">${esc(r[1])}</span>`]))}<p style="margin-top:10px;font-weight:600">${rows.length?(issues.length?'Not ideal: '+issues.join('; ')+'.':'Ready to play.'):'No readings available in this browser.'}</p></div>`;
+ btn.disabled=false;btn.textContent='Run check again';
+}
+async function stress(){
+ const btn=$('#stBtn'),cv=$('#stCv');btn.disabled=true;btn.textContent='Running...';cv.hidden=false;
+ const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const c=cv.getContext('2d');c.scale(d,d);
+ const W=r.width,H=r.height,N=700,P=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,r:2+Math.random()*5}));
+ const before=S.pressure,t0=performance.now(),dts=[];let last=0;
+ await new Promise(res=>{requestAnimationFrame(function L(t){
+  if(last)dts.push(t-last);last=t;c.fillStyle='rgba(5,6,8,.35)';c.fillRect(0,0,W,H);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;c.fillStyle='hsla('+(210+p.r*8)+',90%,'+(55+p.r*3)+'%,.85)';c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}
+  if(t-t0<10000)requestAnimationFrame(L);else res()})});
+ const s=[...dts].sort((a,b)=>a-b),avg=dts.reduce((a,x)=>a+x,0)/dts.length,medv=s[s.length>>1],jank=dts.filter(x=>x>Math.max(medv*1.5,20)).length/dts.length*100,low=1000/s[Math.floor((s.length-1)*.95)];
+ cv.hidden=true;
+ $('#st-out').innerHTML=`<div style="margin-top:12px">${kv([['Average',(1000/avg).toFixed(0)+' fps'],['Worst 5% of frames',low.toFixed(0)+' fps'],['Dropped frames',jank.toFixed(1)+'%'],['Thermal pressure',S.pressure?(before||'n/a')+' to '+S.pressure:'Not supported']])}<p class="mute small" style="margin-top:8px">${jank<5?'Your phone handled the load smoothly.':jank<15?'Mostly smooth with some stutter under load.':'Noticeable stutter under load. Demanding games may need lower graphics settings.'}</p></div>`;
+ btn.disabled=false;btn.textContent='Run again';
+}
+async function wake(){try{if('wakeLock' in navigator){G.wl=await navigator.wakeLock.request('screen');G.wl.addEventListener('release',()=>{G.wl=null})}}catch{}}
+async function gameStart(){
+ G.on=true;G.t0=Date.now();G.b0=S.bat?Math.round(S.bat.level*100):null;G.fps=[];G.ping=null;
+ if(G.o.wake)await wake();
+ if(G.o.full){try{await document.documentElement.requestFullscreen()}catch{}}
+ if(G.o.land){try{await screen.orientation.lock('landscape')}catch{}}
+ fpsAcquire('game');G.tm=setInterval(gameTick,1000);gameTick();
+ if(!G.o.wake&&!G.o.full&&!G.o.land)toast('Session started with all options off.');
+}
+async function gameTick(){
+ const s=fstat(60);if(s)G.fps.push(s.fps);
+ if(!G.ping||Date.now()-G.ping.t>15000){G.ping={t:Date.now(),v:G.ping?.v};pings(2).then(p=>{if(G.on&&p.length)G.ping={t:Date.now(),v:med(p)}})}
+ gameHud();
+}
+function gameHud(){const e=$('#g-hud');if(!e)return;const sec=Math.round((Date.now()-G.t0)/1e3),f=G.fps.slice(-1)[0],b=S.bat?Math.round(S.bat.level*100):null;
+ e.innerHTML=G.on?`<div style="margin-top:12px">${kv([['Time',Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')],['Frame rate',f?f.toFixed(0)+' fps':'-'],['Latency',G.ping?.v!=null?Math.round(G.ping.v)+' ms':'-'],['Battery',b!=null?b+'%'+(G.b0!=null?' ('+(b-G.b0>=0?'+':'')+(b-G.b0)+' since start)':''):'n/a'],['Screen awake',G.wl?'Yes':(G.o.wake?'Not available':'Off')]])}</div>`:''}
+function gameStop(silent){
+ if(!G.on)return;clearInterval(G.tm);fpsRelease('game');G.on=false;
+ try{G.wl&&G.wl.release()}catch{}G.wl=null;try{document.fullscreenElement&&document.exitFullscreen()}catch{}try{screen.orientation.unlock()}catch{}
+ const a=G.fps.length?G.fps.reduce((x,y)=>x+y,0)/G.fps.length:null,mn=G.fps.length?Math.min(...G.fps):null,sec=Math.round((Date.now()-G.t0)/1e3),b=S.bat?Math.round(S.bat.level*100):null;
+ if(!silent&&page==='game'){pGame();$('#g-hud').innerHTML=`<div style="margin-top:12px"><b>Session summary</b>${kv([['Length',Math.floor(sec/60)+' min '+sec%60+' s'],['Average frame rate',a?a.toFixed(0)+' fps':'n/a'],['Lowest frame rate',mn?mn.toFixed(0)+' fps':'n/a'],['Battery change',b!=null&&G.b0!=null?(b-G.b0)+'%':'n/a']])}</div>`}
+}
+
+async function pPriv(){
+ $('#pbody').innerHTML='<div class="card"><p class="mute">Checking...</p></div>';
+ const names=[['camera','Camera'],['microphone','Microphone'],['geolocation','Location'],['notifications','Notifications']],pm=[];
+ for(const n of names){try{const q=await navigator.permissions.query({name:n[0]});pm.push([n[1],{granted:'Allowed',denied:'Blocked',prompt:'Ask each time'}[q.state]||q.state])}catch{pm.push([n[1],'Unknown'])}}
+ if(page!=='priv')return;
+ const u=navigator.userAgentData,he=S.dev?S.dev.find(x=>x[0]==='Operating system'):null;
+ $('#pbody').innerHTML=`<div class="card"><h3>Permissions for NexusWard</h3><p class="mute small">What this app is allowed to use. The microphone is requested only for Voice changer.</p>${kv(pm)}</div>
+ <div class="card"><h3>Safety checks</h3>${kv([['Secure connection (https)',window.isSecureContext?'<span class="chip good">Yes</span>':'<span class="chip warn">No</span>'],['Data leaves this device','Only during speed tests'],['Data stored on this device',fmtB(S.est?.usage)],['Do Not Track',navigator.doNotTrack==='1'?'On':'Off or unset'],['Android version',he?he[1]:'Open Device information']])}</div>
+ <div class="card"><h3>Review in Android</h3><p class="mute small">Screen lock, security updates and app permissions can only be checked and changed in Android itself.</p>${lst([['Privacy dashboard and permissions','android.settings.PRIVACY_SETTINGS'],['Security and screen lock','android.settings.SECURITY_SETTINGS'],['Location settings','android.settings.LOCATION_SOURCE_SETTINGS'],['System update','android.settings.SYSTEM_UPDATE_SETTINGS']])}</div>
+ <div class="card"><h3>Your data in NexusWard</h3><p class="mute small">Everything stored here can be erased at any time. Nothing is deleted without your confirmation.</p><button class="btn danger block" data-act="eraseAll">Erase app data</button></div>`;
+}
+function pRecs(){const R=recs();$('#pbody').innerHTML=R.map((r,i)=>recCard(r,i)).join('')+`<p class="mute small" style="padding:6px">Recommendations come only from real readings on this device. They update as your battery, network and performance change.</p>`}
+
+/* ============ actions ============ */
+async function optimize(){
+ const names=['Reading battery','Checking storage','Sampling frame rate','Reading memory','Testing network latency','Scoring your device'],last=store.get('fx_scan',null);
+ sheet(`<h3>Scanning your device</h3><p class="mute small">Every step below is a real measurement.</p><ul class="steps">${names.map((n,i)=>`<li id="st${i}"><i></i><span>${n}</span><em></em></li>`).join('')}</ul>`,true);
+ const run=i=>$('#st'+i).classList.add('run'),done=(i,t)=>{const li=$('#st'+i);li.classList.remove('run');li.classList.add('ok');$('em',li).textContent=t};
+ run(0);await sleep(350);sampleBattery();done(0,S.bat?Math.round(S.bat.level*100)+'%'+(S.bat.charging?' charging':''):'Not exposed');
+ run(1);await readStorage();done(1,S.est?fmtB(S.est.usage)+' app data':'Not exposed');
+ run(2);fpsAcquire('scan');await sleep(2200);const fs=fstat(120);fpsRelease('scan');if(fs){S.smooth=fs;S.hz=Math.round(fs.hz)}done(2,fs?fs.fps.toFixed(0)+' fps':'Not enough frames');
+ run(3);await sleep(300);const h=performance.memory;done(3,h?fmtB(h.usedJSHeapSize)+' heap':'Not exposed');
+ run(4);let lat=null;if(navigator.onLine){try{lat=med(await pings(4))}catch{}}if(lat!=null)S.lat=lat;done(4,lat!=null?Math.round(lat)+' ms':navigator.onLine?'Unreachable':'Offline');
+ run(5);await sleep(350);const sc=score();S.fresh=Date.now();store.set('fx_scan',{t:S.fresh,v:sc.v});done(5,sc.v!=null?sc.v+' / 100':'No data');
+ await sleep(500);
+ const R=recs().filter(r=>r.lv!=='good').slice(0,3),delta=last&&sc.v!=null&&last.v!=null?sc.v-last.v:null;
+ S.lock=false;
+ sheet(`<div style="text-align:center"><div class="big">${sc.v==null?'-':sc.v}</div><div class="stat" style="margin-top:8px;color:var(--silver)">${verdict(sc.v)}${delta?` (${delta>0?'+':''}${delta} since ${ago(last.t)})`:''}</div></div>
+ ${sc.parts.map(p=>`<div class="pr"><div>${p.k}<small>${esc(p.d)}</small></div><div>${Math.round(p.v)}</div></div><div class="bar" style="margin-top:6px"><i style="width:${p.v}%"></i></div>`).join('')}
+ <p class="mute small" style="margin-top:16px">Nothing was closed, deleted or changed. Android does not allow apps to do that, so NexusWard reports the truth and points you to what helps.</p>
+ ${R.length?`<h3 style="margin-top:16px">Worth doing</h3>${R.map((r,i)=>recCard(r,S.recs.indexOf(r))).join('')}`:''}
+ <div class="btns"><button class="btn" data-act="done">Done</button></div>`);
+ if(tab==='home')rHome(false);
+}
+
+async function clearCaches(){if(!window.caches)return;const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}
+async function act(a,arg,el){
+ switch(a){
+  case'tab':go(arg);break;
+  case'page':openPage(arg);break;
+  case'back':closePage();break;
+  case'optimize':optimize();break;
+  case'done':closeSheet(true);break;
+  case'scrim':closeSheet();break;
+  case'yes':S.yes&&S.yes();break;
+  case'no':closeSheet(true);break;
+  case'intent':intent(arg);break;
+  case'rec':{const r=S.recs[+arg];r&&r.f&&r.f();if(S.lock===false&&$('#sheet').classList.contains('on')&&r&&r.f)closeSheet(true);break}
+  case'flip':store.set('fx_theme',document.documentElement.dataset.theme==='dark'?'light':'dark');applyTheme();if(tab==='set')rSet();break;
+  case'theme':store.set('fx_theme',arg);applyTheme();rSet();break;
+  case'tog':if(arg==='motion'){const m=store.get('fx_motion','full')==='reduce'?'full':'reduce';store.set('fx_motion',m);applyTheme()}else{store.set('fx_sample',!store.get('fx_sample',true))}rSet();break;
+  case'cleanCache':{const before=S.est?.usage||0,c=S.est?.usageDetails?.caches||0;
+   if(!c){toast('There are no cached files to clean.');break}
+   if(!await confirmDlg('Clean cached files?','This removes about '+fmtB(c)+' of cached files. Your history and settings are kept.','Clean'))break;
+   await clearCaches();await readStorage();toast('Freed '+fmtB(Math.max(0,before-(S.est?.usage||0)))+' (measured)');rClean();break}
+  case'clearHist':{const n=store.get('fx_batt',[]).length;if(!n){toast('No battery history saved.');break}
+   if(!await confirmDlg('Clear battery history?','This deletes '+n+' saved battery readings. It cannot be undone.','Clear',true))break;
+   store.del('fx_batt');toast('Battery history cleared');rClean();break}
+  case'clearRes':{if(!await confirmDlg('Clear saved results?','This deletes your last scan and your speed test history. It cannot be undone.','Clear',true))break;
+   store.del('fx_scan');store.del('fx_net');S.fresh=null;toast('Results cleared');rClean();break}
+  case'eraseAll':{if(!await confirmDlg('Erase all NexusWard data?','This deletes every setting, history and cached file this app stores on your device. It cannot be undone.','Erase everything',true))break;
+   try{Object.keys(localStorage).filter(k=>k.startsWith('fx_')).forEach(k=>localStorage.removeItem(k))}catch{}
+   try{await clearCaches()}catch{}
+   try{if(indexedDB.databases)for(const d of await indexedDB.databases())indexedDB.deleteDatabase(d.name)}catch{}
+   S.fresh=null;S.dev=null;await readStorage();applyTheme();if(page)closePage();toast('All app data erased');go(tab);break}
+  case'pickFiles':$('#filePick').click();break;
+  case'speed':runSpeed();break;
+  case'bench':{const bt=$('#benchBtn');bt.disabled=true;bt.textContent='Running...';try{S.bench=await bench();$('#bench-out').innerHTML=benchTxt(S.bench)}catch{toast('CPU test is not available here.')}bt.disabled=false;bt.textContent='Run CPU test again';break}
+  case'pregame':preGame();break;
+  case'stress':stress();break;
+  case'gopt':G.o[arg]=!G.o[arg];if(!G.on)pGame();else el.classList.toggle('on');break;
+  case'gtoggle':if(G.on){gameStop()}else{await gameStart();$('#gBtn').textContent='End session'}break;
+  case'copyRep':{const t=JSON.stringify(await report(),null,2);try{await navigator.clipboard.writeText(t);toast('Report copied')}catch{toast('Copy was blocked. Use Save file instead.')}break}
+  case'saveRep':{const t=JSON.stringify(await report(),null,2),a2=document.createElement('a');a2.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a2.download='nexusward-report.json';a2.click();setTimeout(()=>URL.revokeObjectURL(a2.href),4000);toast('Report saved to Downloads');break}
+  case'install':if(S.installEv){S.installEv.prompt();S.installEv=null;rSet()}break;
+ }
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;act(el.dataset.act,el.dataset.arg,el)});
+$('#filePick').addEventListener('change',e=>{
+ const f=[...e.target.files];if(!f.length)return;const tot=f.reduce((a,x)=>a+x.size,0),top=[...f].sort((a,b)=>b.size-a.size).slice(0,12),g={};
+ f.forEach(x=>{const k=x.name+'|'+x.size;(g[k]=g[k]||[]).push(x)});const dup=Object.values(g).filter(a=>a.length>1),dupB=dup.reduce((a,x)=>a+x[0].size*(x.length-1),0);
+ $('#fa-out').innerHTML=`<div style="margin-top:12px">${kv([['Files analyzed',f.length],['Total size',fmtB(tot)],['Possible duplicates',dup.length?dup.length+' sets, '+fmtB(dupB)+' recoverable':'None found']])}<h3 style="margin-top:14px">Largest files</h3>${kv(top.map(x=>[esc(x.name),fmtB(x.size)]))}<p class="mute small" style="margin-top:8px">Remove files in your Files app. NexusWard never deletes them.</p><button class="btn ghost block" data-act="intent" data-arg="android.intent.action.VIEW_DOWNLOADS">Open Downloads</button></div>`;
+ e.target.value='';
+});
+
+/* ============ navigation / theme / lifecycle ============ */
+const TABS=[['home','Home'],['clean','Cleaner'],['batt','Battery'],['perf','Performance'],['set','Settings']];
+$('#nav').innerHTML=TABS.map(t=>`<button data-act="tab" data-arg="${t[0]}" class="${t[0]==='home'?'on':''}" aria-label="${t[1]}">${ico(t[0])}<span>${t[1]}</span></button>`).join('');
+$('#markLogo').innerHTML=logo(28);$('#backBtn').innerHTML=ico('back');
+function render(anim){({home:rHome,clean:rClean,batt:rBatt,perf:rPerf,set:rSet})[tab](anim)}
+function refresh(){if(tab!=='perf')render(false);if(page==='recs')pRecs();if(page==='net'&&!$('#speedBtn')?.disabled)$('#pbody .card .kv')&&0}
+function go(t){if(tab==='perf')perfLeave();tab=t;$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.arg===t));render(t==='home');if(t==='perf')perfEnter();$('#main').scrollTop=0}
+function applyTheme(){
+ const m=store.get('fx_theme','dark'),t=m==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m,r=document.documentElement;
+ r.dataset.theme=t;r.dataset.motion=store.get('fx_motion',matchMedia('(prefers-reduced-motion: reduce)').matches?'reduce':'full');
+ $('meta[name=theme-color]').content=t==='dark'?'#0a0b0d':'#eceff3';$('#themeBtn').innerHTML=ico(t==='dark'?'sun':'moon');
+}
+window.addEventListener('popstate',()=>{if($('#sheet').classList.contains('on')&&!S.lock)closeSheet();else if(page)closePage(true)});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.installEv=e;if(tab==='set')rSet()});
+window.addEventListener('online',refresh);window.addEventListener('offline',refresh);
+try{net().addEventListener&&net().addEventListener('change',refresh)}catch{}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){readStorage().then(refresh);if(G.on&&G.o.wake&&!G.wl)wake()}});
+matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(store.get('fx_theme','dark')==='auto')applyTheme()});
+setInterval(()=>{if(!document.hidden)sampleBattery()},60000);
+
+
+/* ============ v2: modes, FPS limit, live monitor, control centre, floating apps, voice ============ */
+const MODES=['performance','balanced','saver'],FPS=[20,30,40,50,60,90,120];
+const MODE_TXT={performance:'No app-wide limits, screen stays awake, you choose the Arena FPS limit.',balanced:'60 FPS Arena limit with full glass effects.',saver:'30 FPS Arena limit, blur and animations off, monitor samples every 5 s.'};
+let mode=store.get('fx_mode','balanced'),mwl=null,arId=0,rec=null,recT=0,vbuf=null,vblob=null,srec=null,alerted=false,actx=null,cexp='',swT0=0,swAcc=0;
+Object.assign(IC,{mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',note:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'});
+
+function capNow(){const hz=S.hz||60;if(mode==='saver')return 30;if(mode==='balanced')return 60;const ok=FPS.filter(f=>f<=hz+5),c=store.get('fx_cap',120);return ok.includes(c)?c:ok[ok.length-1]||60}
+const modeSeg=()=>{const i=MODES.indexOf(mode);return `<div class="segc mseg" style="--m:${i}"><i></i>${['Performance','Balanced','Battery saver'].map((n,j)=>`<button class="${i===j?'on':''}" data-act="mode" data-arg="${MODES[j]}">${n}</button>`).join('')}</div><p class="mute small mtxt">${MODE_TXT[mode]}</p>`};
+function chipState(){const c=capNow(),hz=S.hz||60;$$('.fpsc').forEach(b=>{const f=+b.dataset.arg;b.disabled=mode!=='performance'||f>hz+5;b.classList.toggle('on',f===c)});const n=$('#capNote');if(n)n.textContent=mode==='performance'?'Your screen runs at about '+hz+' Hz, so higher limits are locked.':'Switch to Performance to choose a limit.'}
+async function modeWake(){try{if('wakeLock' in navigator&&!mwl){mwl=await navigator.wakeLock.request('screen');mwl.addEventListener('release',()=>{mwl=null})}}catch{}}
+function applyMode(){if(mode==='saver')fpsRelease('hud');else fpsAcquire('hud');if(mode==='performance')modeWake();else{try{mwl&&mwl.release()}catch{}mwl=null}}
+function setMode(m){mode=m;store.set('fx_mode',m);applyTheme();const i=MODES.indexOf(m);
+ $$('.mseg').forEach(g=>{g.style.setProperty('--m',i);$$('button',g).forEach((b,j)=>b.classList.toggle('on',j===i))});
+ $$('.mtxt').forEach(e=>e.textContent=MODE_TXT[m]);chipState();applyMode()}
+
+/* live monitor */
+let ltime=0,hudAt=performance.now(),hudN=0;
+const ltOK=!!(window.PerformanceObserver&&PerformanceObserver.supportedEntryTypes&&PerformanceObserver.supportedEntryTypes.includes('longtask'));
+if(ltOK)new PerformanceObserver(l=>l.getEntries().forEach(e=>ltime+=e.duration)).observe({entryTypes:['longtask']});
+function hudTick(){
+ if(document.hidden)return;
+ const now=performance.now(),cpu=ltOK?Math.min(100,ltime/(now-hudAt)*100):null;ltime=0;hudAt=now;hudN++;
+ if(mode==='saver'&&hudN%5===0){fpsAcquire('hud');return}
+ const st=fstat(60);if(st){$('#hFps').textContent=st.fps.toFixed(0);S.hz=Math.round(st.hz);chipState()}
+ if(mode==='saver')fpsRelease('hud');
+ const h=performance.memory,dm=navigator.deviceMemory;
+ $('#hRam').textContent=h?Math.round(h.usedJSHeapSize/1048576)+' MB':dm?'~'+dm+' GB':'n/a';
+ $('#hRamL').textContent=h?'App RAM':'Device RAM';
+ $('#hCpuT').textContent=cpu==null?'n/a':Math.round(cpu)+'%';$('#hCpu').style.width=(cpu||0)+'%';
+}
+
+/* Game Hub: real FPS limiter on its own render loop */
+function stopArena(){cancelAnimationFrame(arId);arId=0}
+function startArena(){
+ const cv=$('#arena');if(!cv)return;const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const c=cv.getContext('2d');c.scale(d,d);
+ const W=r.width,H=r.height,B=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,r:3+Math.random()*4}));
+ let next=0,prev=0,mark=0,n=0;
+ arId=requestAnimationFrame(function L(t){
+  if(!cv.isConnected){arId=0;return}
+  arId=requestAnimationFrame(L);const iv=1000/capNow();
+  if(!next){next=prev=mark=t}
+  if(t<next-2)return;next+=iv;if(next<t)next=t+iv;
+  const k=Math.min(4,(t-prev)/16.7);prev=t;c.fillStyle='#050608';c.fillRect(0,0,W,H);c.fillStyle='#5aa2ff';
+  for(const p of B){p.x+=p.vx*k;p.y+=p.vy*k;if(p.x<0){p.x=0;p.vx*=-1}if(p.x>W){p.x=W;p.vx*=-1}if(p.y<0){p.y=0;p.vy*=-1}if(p.y>H){p.y=H;p.vy*=-1}c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}
+  n++;if(t-mark>=1000){const e=$('#arenaTxt');if(e)e.textContent=(n*1000/(t-mark)).toFixed(0)+' fps (limit '+capNow()+')';n=0;mark=t}
+ });
+}
+const hubCards=()=>`<div class="card"><h3>Game mode</h3>${modeSeg()}</div>
+ <div class="card"><h3>FPS limit</h3><div class="chips">${FPS.map(f=>`<button class="fchip fpsc" data-act="cap" data-arg="${f}">${f}</button>`).join('')}</div>
+ <p class="mute small" id="capNote"></p><p class="mute small">The limit controls NexusWard's Arena. Android does not let an app change another game's FPS.</p>
+ <canvas class="stress" id="arena"></canvas><div class="row between" style="margin-top:10px"><span class="mute small" id="arenaTxt">Stopped</span><button class="btn sm" data-act="arena">Start arena</button></div>
+ <button class="btn ghost block" data-act="ccgo" data-arg="clean">Open Cleaner</button></div>`;
+const _pGame=pGame;pGame=function(){stopArena();_pGame();$('#pbody').insertAdjacentHTML('afterbegin',hubCards());chipState()};
+PAGES.game=['Game Hub',()=>pGame()];
+
+/* voice changer */
+const AC=window.AudioContext||window.webkitAudioContext;
+function pVoice(){
+ vbuf=null;vblob=null;
+ $('#pbody').innerHTML=`<div class="card"><h3>Record your voice</h3><p class="mute small">Up to 30 seconds. Audio stays on this phone. A web app cannot change your voice inside calls or other apps.</p><button class="btn block" data-act="vrec" id="vrec">Start recording</button></div>
+ <div class="card"><h3>Pick a voice</h3><div class="chips">${['Normal','Deep','Chipmunk','Robot','Alien','Echo','Radio'].map(n=>`<button class="fchip vfx" data-act="vfx" data-arg="${n.toLowerCase()}">${n}</button>`).join('')}</div><audio id="vaud" controls style="width:100%"></audio><div class="btns"><button class="btn ghost" data-act="vsave">Save</button><button class="btn" data-act="vshare">Share</button></div></div>`;
+}
+PAGES.voice=['Voice changer',pVoice];
+function stopRec(){if(rec&&rec.state==='recording')rec.stop()}
+async function recToggle(){
+ if(rec&&rec.state==='recording'){rec.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){toast('Recording is not supported here. Open the app over https in Chrome.',4000);return}
+ let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch{toast('Microphone blocked. Allow it, or open the app over https.',4000);return}
+ if(page!=='voice'){st.getTracks().forEach(t=>t.stop());return}
+ const parts=[];vbuf=null;vblob=null;rec=new MediaRecorder(st);rec.ondataavailable=e=>parts.push(e.data);
+ rec.onstop=async()=>{clearTimeout(recT);st.getTracks().forEach(t=>t.stop());const b=$('#vrec');if(b)b.textContent='Record again';
+  try{const a=new AC();vbuf=await a.decodeAudioData(await new Blob(parts,{type:rec.mimeType}).arrayBuffer());a.close();if(page==='voice')toast('Recorded. Now pick a voice.')}catch{toast('Could not read the recording. Try again.')}};
+ rec.start();recT=setTimeout(stopRec,30000);$('#vrec').textContent='Stop recording';
+}
+function wav(b){const d=b.getChannelData(0),n=d.length,v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,b.sampleRate,true);v.setUint32(28,b.sampleRate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){const x=clamp(d[i],-1,1);v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}return new Blob([v],{type:'audio/wav'})}
+async function voiceFx(k){
+ if(!vbuf){toast('Record something first.');return}
+ const rate={deep:.78,chipmunk:1.5,alien:1.2}[k]||1,sr=vbuf.sampleRate;
+ const oc=new OfflineAudioContext(1,Math.ceil((vbuf.duration/rate+(k==='echo'?1.5:0))*sr),sr),src=oc.createBufferSource();src.buffer=vbuf;src.playbackRate.value=rate;
+ if(k==='robot'||k==='alien'){const g=oc.createGain(),o=oc.createOscillator();g.gain.value=0;o.type=k==='robot'?'square':'sine';o.frequency.value=k==='robot'?50:220;o.connect(g.gain);o.start();src.connect(g);g.connect(oc.destination)}
+ else if(k==='echo'){const dl=oc.createDelay(1),fb=oc.createGain();dl.delayTime.value=.25;fb.gain.value=.45;src.connect(oc.destination);src.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(oc.destination)}
+ else if(k==='radio'){const f=oc.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=1.2;src.connect(f);f.connect(oc.destination)}
+ else src.connect(oc.destination);
+ src.start();vblob=wav(await oc.startRendering());const a=$('#vaud');if(!a)return;
+ if(a.src)URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(vblob);a.play().catch(()=>{});$$('.vfx').forEach(b=>b.classList.toggle('on',b.dataset.arg===k));
+}
+function saveBlob(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+/* floating apps */
+const fmtSw=ms=>{const t=ms/1000;return String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(1).padStart(4,'0')};
+function closeApp(k){const w=$('#fw-'+k);if(w)w.remove()}
+function openApp(k){
+ if($('#fw-'+k)){closeApp(k);return}
+ const D={calc:['Calculator',`<div class="cdisp" id="cd">${cexp||0}</div><div class="calc">${['C','(',')','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','⌫','='].map(x=>`<button data-act="calc" data-arg="${x}">${x}</button>`).join('')}</div>`],
+  note:['Notes',`<textarea id="note" placeholder="Type a note">${esc(store.get('fx_note',''))}</textarea>`],
+  sw:['Stopwatch',`<div class="cdisp" id="swd" style="text-align:center">${fmtSw(swAcc)}</div><div class="btns"><button class="btn ghost" data-act="swr">Reset</button><button class="btn" data-act="sws" id="swb">${swT0?'Stop':'Start'}</button></div>`]}[k];
+ const w=document.createElement('div');w.className='fwin';w.id='fw-'+k;
+ w.innerHTML=`<div class="fhead"><b>${D[0]}</b><button data-act="fclose" data-arg="${k}" aria-label="Close">✕</button></div><div class="fbody">${D[1]}</div>`;
+ document.body.appendChild(w);const n=$$('.fwin').length-1;w.style.left=Math.max(8,(innerWidth-250)/2+n*14)+'px';w.style.top=(130+n*34)+'px';
+ const h=$('.fhead',w);let dx,dy,on=false;
+ h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;on=true;const r=w.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;h.setPointerCapture(e.pointerId)});
+ h.addEventListener('pointermove',e=>{if(!on)return;w.style.left=clamp(e.clientX-dx,0,innerWidth-w.offsetWidth)+'px';w.style.top=clamp(e.clientY-dy,0,innerHeight-50)+'px'});
+ ['pointerup','pointercancel'].forEach(t=>h.addEventListener(t,()=>on=false));
+}
+function calcKey(k){if(k==='C')cexp='';else if(k==='⌫')cexp=cexp.slice(0,-1);else if(k==='='){try{if(!/^[\d+\-*/.()]+$/.test(cexp))throw 0;const r=Function('"use strict";return('+cexp+')')();if(!isFinite(r))throw 0;cexp=String(+r.toFixed(10))}catch{cexp='';$('#cd').textContent='Error';return}}else cexp+=k;$('#cd').textContent=cexp||'0'}
+setInterval(()=>{const e=$('#swd');if(e&&swT0)e.textContent=fmtSw(swAcc+Date.now()-swT0)},100);
+
+/* control centre */
+function ccHTML(){const on=store.get('fx_alert',false);return `<div class="grab"></div><h3>Mode</h3>${modeSeg()}
+ <h3 style="margin-top:14px">App brightness</h3><input type="range" id="dimR" min="30" max="100" value="${store.get('fx_dim',100)}" aria-label="App brightness">
+ <h3 style="margin-top:8px">Floating apps</h3><div class="appsg">${[['calc','calc','Calculator'],['note','note','Notes'],['timer','sw','Stopwatch']].map(x=>`<button data-act="app" data-arg="${x[1]}">${ico(x[0])}${x[2]}</button>`).join('')}<button data-act="page" data-arg="voice">${ico('mic')}Voice changer</button><button data-act="page" data-arg="game">${ico('game')}Game Hub</button><button data-act="ccgo" data-arg="clean">${ico('clean')}Cleaner</button></div>
+ <div class="row between" style="padding:8px 0"><div><b style="font-size:14px">80% charge alert</b><div class="mute small">Works while NexusWard is open</div></div><button class="switch ${on?'on':''}" role="switch" aria-checked="${on}" data-act="alert" aria-label="80% charge alert"></button></div>
+ <div class="list"><button data-act="srec">${srec&&srec.state==='recording'?'Stop screen recording':'Screen recording'} ${ico('chev',18)}</button><button data-act="intent" data-arg="android.settings.DISPLAY_SETTINGS">Phone brightness ${ico('chev',18)}</button><button data-act="intent" data-arg="android.settings.SOUND_SETTINGS">Calls and Do Not Disturb ${ico('chev',18)}</button><button data-act="bypass">Bypass charging ${ico('chev',18)}</button><button data-act="ccgo" data-arg="set">Settings ${ico('chev',18)}</button></div>`}
+function openCC(){const b=$('#ccBody');b.innerHTML=ccHTML();$('#ccw').classList.add('on');b.scrollTop=0}
+function closeCC(){$('#ccw').classList.remove('on')}
+const info=(t,b)=>sheet(`<h3>${t}</h3><p class="mute">${b}</p><div class="btns"><button class="btn" data-act="done">OK</button></div>`);
+async function screenRec(){
+ if(srec&&srec.state==='recording'){srec.stop();return}
+ const manual=()=>info("Use your phone's recorder",'This browser cannot record the screen. Swipe down from the top of your phone and tap Screen recorder.');
+ if(/Android|iPhone|iPad/i.test(navigator.userAgent)||!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){manual();return}
+ try{const st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true}),parts=[];srec=new MediaRecorder(st);srec.ondataavailable=e=>parts.push(e.data);
+  srec.onstop=()=>{st.getTracks().forEach(t=>t.stop());saveBlob(new Blob(parts,{type:'video/webm'}),'nexusward-screen.webm');toast('Recording saved')};
+  st.getVideoTracks()[0].onended=()=>{if(srec.state==='recording')srec.stop()};srec.start();toast('Recording. Open Control Centre to stop.')}catch{toast('Screen capture was not started.')}
+}
+function beep(len){try{actx=actx||new AC();actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+len)}catch{}}
+function chargeCheck(){const b=S.bat;if(!b)return;if(!b.charging||b.level<.8){alerted=false;return}
+ if(alerted||!store.get('fx_alert',false)||$('#sheet').classList.contains('on'))return;alerted=true;beep(.8);navigator.vibrate&&navigator.vibrate([300,150,300]);info('Battery reached '+Math.round(b.level*100)+'%','Unplug now to reduce long-term battery wear.')}
+setInterval(chargeCheck,10000);
+
+/* wrap existing behaviour */
+const _theme=applyTheme;applyTheme=function(){_theme();const r=document.documentElement;r.dataset.mode=mode;if(mode==='saver')r.dataset.motion='reduce'};
+const _open=openPage;openPage=function(k){closeCC();stopArena();stopRec();if(page==='game'&&k!=='game'&&G.on)gameStop(true);_open(k)};
+const _close=closePage;closePage=function(f){stopArena();stopRec();_close(f)};
+const _go=go;go=function(t){const a=TABS.findIndex(x=>x[0]===tab),b=TABS.findIndex(x=>x[0]===t);_go(t);$('#nav').style.setProperty('--i',b);const v=$('#v-'+t);v.classList.remove('inL','inR');if(a!==b){void v.offsetWidth;v.classList.add(b>a?'inR':'inL')}};
+const _act=act;act=async function(a,arg,el){
+ switch(a){
+  case'cc':openCC();break;case'ccx':closeCC();break;
+  case'ccgo':closeCC();closePage();go(arg);break;
+  case'mode':setMode(arg);break;
+  case'cap':store.set('fx_cap',+arg);chipState();break;
+  case'arena':if(arId){stopArena();el.textContent='Start arena';$('#arenaTxt').textContent='Stopped'}else{startArena();el.textContent='Stop arena'}break;
+  case'app':closeCC();openApp(arg);break;case'fclose':closeApp(arg);break;
+  case'calc':calcKey(arg);break;
+  case'sws':if(swT0){swAcc+=Date.now()-swT0;swT0=0}else swT0=Date.now();el.textContent=swT0?'Stop':'Start';$('#swd').textContent=fmtSw(swAcc);break;
+  case'swr':swAcc=0;if(swT0)swT0=Date.now();$('#swd').textContent=fmtSw(0);break;
+  case'vrec':recToggle();break;case'vfx':voiceFx(arg);break;
+  case'vsave':if(vblob){saveBlob(vblob,'nexusward-voice.wav');toast('Saved to Downloads')}else toast('Pick a voice first.');break;
+  case'vshare':{if(!vblob){toast('Pick a voice first.');break}const f=new File([vblob],'nexusward-voice.wav',{type:'audio/wav'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch{}}else toast('Sharing is not supported here. Use Save.');break}
+  case'alert':{if(!S.bat){toast('Battery data is not available here.');break}const v=!store.get('fx_alert',false);store.set('fx_alert',v);el.classList.toggle('on',v);el.setAttribute('aria-checked',v);if(v){beep(.15);alerted=false;closeCC();toast('Charge alert on');chargeCheck()}break}
+  case'srec':closeCC();screenRec();break;
+  case'bypass':closeCC();info('Bypass charging','It powers the phone from the charger without filling the battery, and only works if the phone maker built it in. A web app cannot switch it on. The 80% charge alert is the option NexusWard can really offer.');break;
+  case'page':closeCC();return _act(a,arg,el);
+  default:return _act(a,arg,el);
+ }
+};
+document.addEventListener('input',e=>{if(e.target.id==='note')store.set('fx_note',e.target.value);if(e.target.id==='dimR'){store.set('fx_dim',+e.target.value);setDim()}});
+function setDim(){$('#dim').style.opacity=(100-store.get('fx_dim',100))/100}
+/* swipe: tabs sideways, control centre up from the bar, down to close */
+let sx=0,sy=0,skip=false;
+$('#main').addEventListener('touchstart',e=>{skip=!!e.target.closest('canvas,input,textarea');sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('#main').addEventListener('touchend',e=>{if(skip)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;const t=TABS[TABS.findIndex(x=>x[0]===tab)+(dx<0?1:-1)];if(t)go(t[0])},{passive:true});
+let ny=0;$('#nav').addEventListener('touchstart',e=>{ny=e.touches[0].clientY},{passive:true});$('#nav').addEventListener('touchend',e=>{if(ny-e.changedTouches[0].clientY>40)openCC()},{passive:true});
+let cy=0;$('#ccBody').addEventListener('touchstart',e=>{cy=e.target.closest('input')||$('#ccBody').scrollTop>0?0:e.touches[0].clientY},{passive:true});$('#ccBody').addEventListener('touchend',e=>{if(cy&&e.changedTouches[0].clientY-cy>80)closeCC()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){fr=[];lastT=0;if(mode==='performance')modeWake()}});
+$('#nav').insertAdjacentHTML('afterbegin','<i class="ind"></i>');$('.fab').innerHTML=ico('apps',24);
+setDim();applyMode();setInterval(hudTick,1000);
+
+applyTheme();render(true);initBattery();readStorage().then(refresh);initPressure();
+setTimeout(()=>{$('#splash').classList.add('off');setTimeout(()=>$('#splash').remove(),700)},store.get('fx_motion','full')==='reduce'?300:1900);
+</script>
+</body>
+</html>
