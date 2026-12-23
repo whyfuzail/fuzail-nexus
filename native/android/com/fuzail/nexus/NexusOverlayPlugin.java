@@ -128,7 +128,7 @@ public class NexusOverlayPlugin extends Plugin {
         }
 
         Intent intent = new Intent(
-            getContext(), NexusOverlayService.class
+            getContext(), PanelService.class
         );
 
         if (Build.VERSION.SDK_INT >= 26) {
@@ -143,7 +143,7 @@ public class NexusOverlayPlugin extends Plugin {
     @PluginMethod
     public void stopPanel(PluginCall call) {
         Intent intent = new Intent(
-            getContext(), NexusOverlayService.class
+            getContext(), PanelService.class
         );
 
         getContext().stopService(intent);
