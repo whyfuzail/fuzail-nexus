@@ -1,4 +1,3 @@
-
 name: NexusWard Android Release Build
 
 on:
@@ -28,11 +27,12 @@ jobs:
 
       - name: Verify Project Structure
         run: |
-          test -f www/index.html
           test -s www/index.html
+          test -f capacitor.config.json
           test -f native/android/com/fuzail/nexus/NexusOverlayService.java
           test -f native/android/com/fuzail/nexus/NexusOverlayPlugin.java
-          test -f native/android/com/fuzail/nexus/MainActivity.java
+          test -f native/android/com/fuzail/nexus/PanelService.java
+          test -f native/android/res/drawable/ic_stat.xml
           echo "Project files verified."
 
       - name: Install Dependencies
@@ -44,17 +44,28 @@ jobs:
       - name: Integrate Native Android Files
         run: |
           mkdir -p android/app/src/main/java/com/fuzail/nexus
+          mkdir -p android/app/src/main/res/drawable
 
-          cp native/android/com/fuzail/nexus/*.java \
+          cp native/android/com/fuzail/nexus/NexusOverlayPlugin.java \
             android/app/src/main/java/com/fuzail/nexus/
+
+          cp native/android/com/fuzail/nexus/NexusOverlayService.java \
+            android/app/src/main/java/com/fuzail/nexus/
+
+          cp native/android/com/fuzail/nexus/PanelService.java \
+            android/app/src/main/java/com/fuzail/nexus/
+
+          cp native/android/res/drawable/ic_stat.xml \
+            android/app/src/main/res/drawable/ic_stat.xml
 
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
 
           path = "android/app/src/main/AndroidManifest.xml"
+          android = "{http://schemas.android.com/apk/res/android}"
+
           ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
 
-          android = "{http://schemas.android.com/apk/res/android}"
           tree = ET.parse(path)
           root = tree.getroot()
 
@@ -63,8 +74,12 @@ jobs:
               "android.permission.FOREGROUND_SERVICE",
               "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
               "android.permission.POST_NOTIFICATIONS",
-              "android.permission.CAMERA",
-              "android.permission.RECORD_AUDIO"
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+              "android.permission.WRITE_SETTINGS",
+              "android.permission.ACCESS_NOTIFICATION_POLICY",
+              "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+              "android.permission.VIBRATE"
           ]
 
           for permission in permissions:
@@ -81,36 +96,42 @@ jobs:
           if application is None:
               raise RuntimeError("Application element not found")
 
-          service_name = "com.fuzail.nexus.NexusOverlayService"
+          services = [
+              "com.fuzail.nexus.NexusOverlayService",
+              "com.fuzail.nexus.PanelService"
+          ]
 
-          service = None
-          for item in application.findall("service"):
-              if item.get(android + "name") == service_name:
-                  service = item
-                  break
+          for service_name in services:
+              service = None
 
-          if service is None:
-              service = ET.SubElement(application, "service")
+              for item in application.findall("service"):
+                  if item.get(android + "name") == service_name:
+                      service = item
+                      break
 
-          service.set(android + "name", service_name)
-          service.set(android + "enabled", "true")
-          service.set(android + "exported", "false")
-          service.set(android + "foregroundServiceType", "specialUse")
+              if service is None:
+                  service = ET.SubElement(application, "service")
 
-          property_name = "android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-          found = any(
-              item.get(android + "name") == property_name
-              for item in service.findall("property")
-          )
+              service.set(android + "name", service_name)
+              service.set(android + "enabled", "true")
+              service.set(android + "exported", "false")
+              service.set(android + "foregroundServiceType", "specialUse")
 
-          if not found:
-              ET.SubElement(service, "property", {
-                  android + "name": property_name,
-                  android + "value": "User-visible NexusWard floating controls"
-              })
+              property_name = "android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+
+              found = any(
+                  item.get(android + "name") == property_name
+                  for item in service.findall("property")
+              )
+
+              if not found:
+                  ET.SubElement(service, "property", {
+                      android + "name": property_name,
+                      android + "value": "User-enabled NexusWard overlay controls"
+                  })
 
           tree.write(path, encoding="utf-8", xml_declaration=True)
-          print("Native service and permissions registered.")
+          print("Permissions and native services registered.")
           PY
 
       - name: Generate Android App Icons
@@ -184,3 +205,4 @@ jobs:
           name: NexusWard-Release-APK
           path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+ 
